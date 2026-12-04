@@ -1,0 +1,108 @@
+﻿{
+    "properties":  {
+                       "timezone":  "UTC"
+                   },
+    "collection_name":  "bdr_entity_identity_v1",
+    "fields":  [
+                   {
+                       "name":  "id",
+                       "is_primary_key":  true,
+                       "description":  "Stable entity key, e.g. contact:c1",
+                       "data_type":  21,
+                       "autoID":  false,
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  101,
+                       "description":  "gemini-embedding-001, 768 dimensions",
+                       "name":  "vector",
+                       "dim":  768
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "entity_type",
+                       "max_length":  32
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "entity_id",
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "account_id",
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "contact_id",
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "lead_id",
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "segment",
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "display_name",
+                       "max_length":  512
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "identity_text",
+                       "max_length":  4096
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "source_hash",
+                       "max_length":  64
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "embedding_model",
+                       "max_length":  128
+                   },
+                   {
+                       "is_primary_key":  false,
+                       "data_type":  21,
+                       "description":  "CRM identity metadata; live CRM remains authoritative",
+                       "name":  "indexed_at",
+                       "max_length":  40
+                   }
+               ],
+    "enable_dynamic_field":  false,
+    "description":  "BDR identity discovery only; live CRM authorization and evidence required",
+    "shards_num":  1,
+    "consistency_level":  "Strong",
+    "functions":  [
+
+                  ],
+    "db_name":  "Assignment_BDA"
+}

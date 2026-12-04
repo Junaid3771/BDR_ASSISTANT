@@ -1,0 +1,8 @@
+{
+  "kind": "conversation",
+  "text": "{\n  \"text\": \"Hello, I am ready to help.\"\n}",
+  "model_used": "gemini-3.5-flash-lite",
+  "trace_id": "c7e9e5fbf2588994d7cac1ed62d2efda",
+  "trace_observation_id": "280f9188dca1d128",
+  "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/c7e9e5fbf2588994d7cac1ed62d2efda"
+}

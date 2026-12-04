@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "real_login": true,
+  "real_gemini": true,
+  "real_crm": true,
+  "target_confirmed": true,
+  "research": true,
+  "followup": true,
+  "distinct_trace_per_turn": true,
+  "javascript_errors": 0,
+  "turns": [
+    {
+      "kind": "target_confirmation",
+      "pending_id": "2eab47425e064219b1944778950b3dc0",
+      "text": "Confirm the target before retrieving its business details.",
+      "candidates": [
+        {
+          "account_id": "a1",
+          "name": "Northwind Traders",
+          "domain": "northwindtraders.example",
+          "segment": "ENT-Central",
+          "contact_id": "c1",
+          "full_name": "Priya Shah",
+          "title": "VP Operations",
+          "lead_id": "l1",
+          "candidate_ref": "a1:c1:l1",
+          "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+        }
+      ],
+      "selected": "a1:c1:l1",
+      "warnings": [],
+      "mode": "live",
+      "trace_id": "31e5316a288cf91ece411d35566fb650",
+      "trace_observation_id": "e99764877670219f",
+      "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/31e5316a288cf91ece411d35566fb650"
+    },
+    {
+      "kind": "answer",
+      "title": "Northwind Traders - Preparation for VP of Operations Call",
+      "claims": [
+        {
+          "text": "Northwind Traders is in the Logistics industry with 850 employees and is classified under the ENT-Central segment.",
+          "sources": [
+            "crm:account:a1",
+            "crm:lead:l1"
+          ]
+        },
+        {
+          "text": "The contact is Priya Shah, VP of Operations.",
+          "sources": [
+            "crm:contact:c1"
+          ]
+        },
+        {
+          "text": "During a previous call on 2026-11-10, Priya asked about pilot scope for warehouse routing and requested pricing by Q1.",
+          "sources": [
+            "crm:activity:x1"
+          ]
+        },
+        {
+          "text": "A follow-up email with a pilot overview was sent to Priya on 2026-11-12.",
+          "sources": [
+            "crm:activity:x2"
+          ]
+        }
+      ],
+      "open_questions": [
+        "What specific feedback does Priya have regarding the pilot overview email sent on November 12?"
+      ],
+      "talking_points": [
+        {
+          "text": "Discuss the pilot scope regarding warehouse routing as requested on the previous call.",
+          "sources": [
+            "crm:activity:x1"
+          ]
+        },
+        {
+          "text": "Address pricing details or timeline expectations leading up to Q1.",
+          "sources": [
+            "crm:activity:x1"
+          ]
+        }
+      ],
+      "sources": {
+        "crm:lead:l1": {
+          "label": "CRM lead l1",
+          "data": {
+            "id": "l1",
+            "account_id": "a1",
+            "contact_id": "c1",
+            "segment": "ENT-Central",
+            "stage": "Interested",
+            "owner_rep_id": "r2",
+            "icp_fit_notes": "Logistics, 850 employees; mentioned a pilot on the Q3 call",
+            "updated_at": "2026-11-10"
+          }
+        },
+        "crm:account:a1": {
+          "label": "Northwind Traders",
+          "data": {
+            "id": "a1",
+            "name": "Northwind Traders",
+            "domain": "northwindtraders.example",
+            "industry": "Logistics",
+            "employee_count": 850,
+            "segment": "ENT-Central"
+          }
+        },
+        "playbook:icp": {
+          "label": "Assignment ICP criteria",
+          "data": [
+            "Industry: logistics, manufacturing or healthcare",
+            "Employees: 100–1000",
+            "Contact: operations, supply-chain or IT leadership",
+            "Recent activity/public evidence of process pain"
+          ]
+        },
+        "playbook:claims": {
+          "label": "Approved claims",
+          "data": {
+            "handling": "Reduces manual document handling time for operations teams.",
+            "integrations": "Integrates with common ERP and CRM systems.",
+            "pilot": "Offers a 30-day pilot for qualified accounts."
+          }
+        },
+        "crm:contact:c1": {
+          "label": "Priya Shah",
+          "data": {
+            "id": "c1",
+            "account_id": "a1",
+            "full_name": "Priya Shah",
+            "title": "VP Operations",
+            "email": "priya@northwindtraders.example",
+            "do_not_contact": 0,
+            "opted_out": 0
+          }
+        },
+        "crm:activity:x2": {
+          "label": "email_sent 2026-11-12T09:30:00Z",
+          "data": {
+            "id": "x2",
+            "lead_id": "l1",
+            "contact_id": "c1",
+            "type": "email_sent",
+            "occurred_at": "2026-11-12T09:30:00Z",
+            "summary": "Sent follow-up with pilot overview.",
+            "created_by": "r2"
+          }
+        },
+        "crm:activity:x1": {
+          "label": "call 2026-11-10T14:00:00Z",
+          "data": {
+            "id": "x1",
+            "lead_id": "l1",
+            "contact_id": "c1",
+            "type": "call",
+            "occurred_at": "2026-11-10T14:00:00Z",
+            "summary": "Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+            "created_by": "r2"
+          }
+        }
+      },
+      "warnings": [
+        "SerpApi key missing; public news was not checked.",
+        "The CRM domain is a synthetic .example domain. Public results cannot be reliably attributed to this account."
+      ],
+      "mode": "live",
+      "trace_id": "387da375935aad7960605178ef53d25c",
+      "trace_observation_id": "f333c4995f483b0d",
+      "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/387da375935aad7960605178ef53d25c"
+    },
+    {
+      "kind": "conversation",
+      "text": "A successful pilot typically validates core value quickly—such as demonstrating measurable efficiency gains or time savings on a specific workflow within the first few weeks—so the buyer has clear, data-backed justification to move forward.",
+      "mode": "live",
+      "trace_id": "71cb132fc0f79563615934eca8809354",
+      "trace_observation_id": "898287c909f66f97",
+      "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/71cb132fc0f79563615934eca8809354"
+    }
+  ]
+}

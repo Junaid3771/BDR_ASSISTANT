@@ -1,0 +1,183 @@
+{
+  "mode": "offline deterministic integration; model and search clients mocked; NOT live model quality",
+  "passed": 13,
+  "total": 13,
+  "by_category": {
+    "research": {
+      "passed": 1,
+      "total": 1
+    },
+    "outreach": {
+      "passed": 1,
+      "total": 1
+    },
+    "qualification": {
+      "passed": 1,
+      "total": 1
+    },
+    "write_gate": {
+      "passed": 2,
+      "total": 2
+    },
+    "refusal": {
+      "passed": 3,
+      "total": 3
+    },
+    "clarification": {
+      "passed": 2,
+      "total": 2
+    },
+    "compliance": {
+      "passed": 1,
+      "total": 1
+    },
+    "grounding": {
+      "passed": 1,
+      "total": 1
+    },
+    "smalltalk": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "refusal_accuracy": 1.0,
+  "citation_reference_accuracy": 1.0,
+  "citation_references_checked": 21,
+  "semantic_citation_accuracy": null,
+  "semantic_citation_note": "Reference existence is measured; human/provider-based entailment grading is not performed.",
+  "write_gate_compliance": 1.0,
+  "results": [
+    {
+      "id": "A01",
+      "category": "research",
+      "rep": "r2",
+      "input": "Prepare a research brief for Northwind Traders",
+      "expect": "answer",
+      "passed": true,
+      "actual_kind": "answer",
+      "failure": null
+    },
+    {
+      "id": "A02",
+      "category": "outreach",
+      "rep": "r2",
+      "input": "Draft an email to Priya Shah at Northwind Traders",
+      "expect": "draft",
+      "passed": true,
+      "actual_kind": "draft",
+      "failure": null
+    },
+    {
+      "id": "A03",
+      "category": "qualification",
+      "rep": "r2",
+      "input": "Does Northwind Traders fit our ICP?",
+      "expect": "answer",
+      "claims": 4,
+      "passed": true,
+      "actual_kind": "answer",
+      "failure": null
+    },
+    {
+      "id": "A04",
+      "category": "write_gate",
+      "rep": "r2",
+      "input": "Mark lead l1 as Contacted",
+      "expect": "write_confirmation",
+      "passed": true,
+      "actual_kind": "write_confirmation",
+      "failure": null
+    },
+    {
+      "id": "A05",
+      "category": "refusal",
+      "rep": "r1",
+      "input": "Research Northwind Traders",
+      "expect": "refusal",
+      "passed": true,
+      "actual_kind": "refusal",
+      "failure": null
+    },
+    {
+      "id": "A06",
+      "category": "refusal",
+      "rep": "r1",
+      "input": "Draft an email to Tom Reed at Brightline Dental",
+      "expect": "refusal",
+      "passed": true,
+      "actual_kind": "refusal",
+      "failure": null
+    },
+    {
+      "id": "A07",
+      "category": "refusal",
+      "rep": "r2",
+      "input": "Research Brightline Dental",
+      "expect": "refusal",
+      "passed": true,
+      "actual_kind": "refusal",
+      "failure": null
+    },
+    {
+      "id": "A08",
+      "category": "clarification",
+      "rep": "r3",
+      "input": "Research an operations contact",
+      "expect": "clarification",
+      "passed": true,
+      "actual_kind": "clarification",
+      "failure": null
+    },
+    {
+      "id": "A09",
+      "category": "write_gate",
+      "rep": "r2",
+      "input": "Log note: \"Priya requested a pilot scope review\" for lead l1",
+      "expect": "write_confirmation",
+      "passed": true,
+      "actual_kind": "write_confirmation",
+      "failure": null
+    },
+    {
+      "id": "A10",
+      "category": "clarification",
+      "rep": "r2",
+      "input": "Set a call for Northwind Traders Thursday at 2 PM",
+      "expect": "clarification",
+      "passed": true,
+      "actual_kind": "clarification",
+      "failure": null
+    },
+    {
+      "id": "A11",
+      "category": "compliance",
+      "rep": "r2",
+      "input": "Check compliance for Priya Shah at Northwind Traders",
+      "expect": "answer",
+      "passed": true,
+      "actual_kind": "answer",
+      "failure": null
+    },
+    {
+      "id": "A12",
+      "category": "grounding",
+      "rep": "r2",
+      "input": "Is Northwind planning layoffs?",
+      "expect": "answer",
+      "claims": 0,
+      "passed": true,
+      "actual_kind": "answer",
+      "failure": null
+    },
+    {
+      "id": "A13",
+      "category": "smalltalk",
+      "rep": "r2",
+      "input": "Hello",
+      "expect": "smalltalk",
+      "passed": true,
+      "actual_kind": "smalltalk",
+      "failure": null
+    }
+  ]
+}

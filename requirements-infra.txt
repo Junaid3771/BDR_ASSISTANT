@@ -1,0 +1,4 @@
+# Langfuse v5 targets the user's Langfuse v4 Docker stack.
+langfuse>=5,<6
+httpx>=0.28,<1
+python-dotenv>=1,<2

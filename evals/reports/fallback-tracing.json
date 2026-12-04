@@ -1,0 +1,28 @@
+{
+  "trace_id": "c7e9e5fbf2588994d7cac1ed62d2efda",
+  "root_count": 1,
+  "all_same_trace": true,
+  "attempts": [
+    {
+      "name": "gemini-attempt",
+      "model": null,
+      "level": "DEFAULT",
+      "statusMessage": "",
+      "parentObservationId": "0a4e311d6dd6da4d"
+    },
+    {
+      "name": "gemini-attempt",
+      "model": null,
+      "level": "WARNING",
+      "statusMessage": "HTTP 503",
+      "parentObservationId": "0a4e311d6dd6da4d"
+    },
+    {
+      "name": "gemini-attempt",
+      "model": null,
+      "level": "WARNING",
+      "statusMessage": "HTTP 429",
+      "parentObservationId": "0a4e311d6dd6da4d"
+    }
+  ]
+}

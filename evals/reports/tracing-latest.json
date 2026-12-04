@@ -1,0 +1,282 @@
+{
+  "status": "pass",
+  "distinct_trace_per_turn": true,
+  "traces": [
+    {
+      "trace_id": "87ddc663c31c34b1857130c08dd0bcb5",
+      "passed": true,
+      "observations": 10,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "validate_target",
+          "id": "18f13985378fc17c",
+          "parent": "3ee6dc609e7b3814"
+        },
+        {
+          "name": "candidates",
+          "id": "0f19a0864b59bf38",
+          "parent": "18f13985378fc17c"
+        },
+        {
+          "name": "api",
+          "id": "3ee6dc609e7b3814",
+          "parent": "743199302514ec4b"
+        },
+        {
+          "name": "candidates",
+          "id": "998b25c05eb9467a",
+          "parent": "7aace3748fd42532"
+        },
+        {
+          "name": "validate_target",
+          "id": "7aace3748fd42532",
+          "parent": "efcc47610646aea7"
+        },
+        {
+          "name": "search",
+          "id": "778ec3343edfabc2",
+          "parent": "efcc47610646aea7"
+        },
+        {
+          "name": "candidates",
+          "id": "e71e38c7388b826c",
+          "parent": "efcc47610646aea7"
+        },
+        {
+          "name": "api",
+          "id": "efcc47610646aea7",
+          "parent": "743199302514ec4b"
+        },
+        {
+          "name": "run",
+          "id": "743199302514ec4b",
+          "parent": "71d3c4bc35c94ec7"
+        },
+        {
+          "name": "chat-turn",
+          "id": "71d3c4bc35c94ec7",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "trace_id": "ec2d0f803500cc74a67d2e52c98e4bb7",
+      "passed": true,
+      "observations": 19,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "candidates",
+          "id": "6474c8f0ecd0f352",
+          "parent": "36ea6693acfef5d3"
+        },
+        {
+          "name": "validate_target",
+          "id": "36ea6693acfef5d3",
+          "parent": "986901f7ef7c01af"
+        },
+        {
+          "name": "api",
+          "id": "986901f7ef7c01af",
+          "parent": "41cc1508e62e0623"
+        },
+        {
+          "name": "get_contact",
+          "id": "9dae1f976f09b397",
+          "parent": "6d9e764600652a8c"
+        },
+        {
+          "name": "api",
+          "id": "6d9e764600652a8c",
+          "parent": "d4904603f470a539"
+        },
+        {
+          "name": "get_lead",
+          "id": "48c6643ae588b9f5",
+          "parent": "01c3acc6e01078c4"
+        },
+        {
+          "name": "get_activities",
+          "id": "8eb17da91191a8a5",
+          "parent": "2f300b7eab7f4a5a"
+        },
+        {
+          "name": "api",
+          "id": "2f300b7eab7f4a5a",
+          "parent": "d4904603f470a539"
+        },
+        {
+          "name": "evidence",
+          "id": "d4904603f470a539",
+          "parent": "41cc1508e62e0623"
+        },
+        {
+          "name": "api",
+          "id": "01c3acc6e01078c4",
+          "parent": "d4904603f470a539"
+        },
+        {
+          "name": "candidates",
+          "id": "d685c84bfb88c3ea",
+          "parent": "2606e4e1e29dcda9"
+        },
+        {
+          "name": "validate_target",
+          "id": "2606e4e1e29dcda9",
+          "parent": "08ed8e850b3fc8b4"
+        },
+        {
+          "name": "api",
+          "id": "08ed8e850b3fc8b4",
+          "parent": "41cc1508e62e0623"
+        },
+        {
+          "name": "execute",
+          "id": "41cc1508e62e0623",
+          "parent": "eeab66fd2c681acf"
+        },
+        {
+          "name": "candidates",
+          "id": "04cdde560ef59fab",
+          "parent": "c40ddae2afffc595"
+        },
+        {
+          "name": "validate_target",
+          "id": "c40ddae2afffc595",
+          "parent": "84537b049ef33a2a"
+        },
+        {
+          "name": "api",
+          "id": "84537b049ef33a2a",
+          "parent": "eeab66fd2c681acf"
+        },
+        {
+          "name": "select",
+          "id": "eeab66fd2c681acf",
+          "parent": "753dbf2e26fe7b68"
+        },
+        {
+          "name": "chat-turn",
+          "id": "753dbf2e26fe7b68",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "trace_id": "de16fd22cb20e84feb37b9c062eb6ebe",
+      "passed": true,
+      "observations": 21,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "get_contact",
+          "id": "783f1984b7038965",
+          "parent": "390e5782c995cbe7"
+        },
+        {
+          "name": "api",
+          "id": "390e5782c995cbe7",
+          "parent": "b3b48054449dc6d6"
+        },
+        {
+          "name": "candidates",
+          "id": "a2c63ad93805df18",
+          "parent": "e46a401a4a611ee8"
+        },
+        {
+          "name": "validate_target",
+          "id": "e46a401a4a611ee8",
+          "parent": "f01a4606499f5311"
+        },
+        {
+          "name": "api",
+          "id": "f01a4606499f5311",
+          "parent": "b3b48054449dc6d6"
+        },
+        {
+          "name": "get_contact",
+          "id": "4208104309223f0a",
+          "parent": "d42124661cb75342"
+        },
+        {
+          "name": "api",
+          "id": "d42124661cb75342",
+          "parent": "dcca37bd1c828bcd"
+        },
+        {
+          "name": "get_activities",
+          "id": "88ba48c2963cd529",
+          "parent": "1d3349b8e45f70d0"
+        },
+        {
+          "name": "get_lead",
+          "id": "9fbac6dd02c4a94d",
+          "parent": "bfacddfed9fe8b9a"
+        },
+        {
+          "name": "api",
+          "id": "1d3349b8e45f70d0",
+          "parent": "dcca37bd1c828bcd"
+        },
+        {
+          "name": "evidence",
+          "id": "dcca37bd1c828bcd",
+          "parent": "b3b48054449dc6d6"
+        },
+        {
+          "name": "api",
+          "id": "bfacddfed9fe8b9a",
+          "parent": "dcca37bd1c828bcd"
+        },
+        {
+          "name": "candidates",
+          "id": "ba39328d796cb206",
+          "parent": "761967cd451717b2"
+        },
+        {
+          "name": "validate_target",
+          "id": "761967cd451717b2",
+          "parent": "5d32f93e5a6c014c"
+        },
+        {
+          "name": "execute",
+          "id": "b3b48054449dc6d6",
+          "parent": "ccd81d241f4018af"
+        },
+        {
+          "name": "api",
+          "id": "5d32f93e5a6c014c",
+          "parent": "b3b48054449dc6d6"
+        },
+        {
+          "name": "candidates",
+          "id": "841fb7f3f24dc353",
+          "parent": "a0ffad45af2866d1"
+        },
+        {
+          "name": "validate_target",
+          "id": "a0ffad45af2866d1",
+          "parent": "1786ba27f4c33fa6"
+        },
+        {
+          "name": "api",
+          "id": "1786ba27f4c33fa6",
+          "parent": "ccd81d241f4018af"
+        },
+        {
+          "name": "run",
+          "id": "ccd81d241f4018af",
+          "parent": "1ff4e4e38489df77"
+        },
+        {
+          "name": "chat-turn",
+          "id": "1ff4e4e38489df77",
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "method": "Real local Langfuse + real CRM HTTP calls. Deterministic isolated model fixture; this is trace verification, not AI quality evaluation.",
+  "parallel_crm_children_present": true
+}

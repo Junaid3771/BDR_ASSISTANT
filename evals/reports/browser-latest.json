@@ -1,0 +1,14 @@
+{
+  "real_logins": [
+    "dana",
+    "miguel",
+    "lena"
+  ],
+  "typed_username": true,
+  "obsolete_copy_removed": true,
+  "chat_rendering_fixture": true,
+  "live_submission_with_request_id": true,
+  "mobile_no_overflow": true,
+  "javascript_errors": 0,
+  "live_provider_tested": false
+}

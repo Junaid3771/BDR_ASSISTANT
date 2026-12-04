@@ -1,0 +1,116 @@
+﻿{
+    "params":  {
+                   "consistencyLevel":  "Strong",
+                   "shardsNum":  1
+               },
+    "collectionName":  "bdr_entity_identity_v1",
+    "schema":  {
+                   "enableDynamicField":  false,
+                   "fields":  [
+                                  {
+                                      "isPrimary":  true,
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "id"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "dim":  "768"
+                                                            },
+                                      "dataType":  "FloatVector",
+                                      "fieldName":  "vector"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "32"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "entity_type"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "entity_id"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "account_id"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "contact_id"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "lead_id"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "segment"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "512"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "display_name"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "4096"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "identity_text"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "64"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "source_hash"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "128"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "embedding_model"
+                                  },
+                                  {
+                                      "elementTypeParams":  {
+                                                                "max_length":  "40"
+                                                            },
+                                      "dataType":  "VarChar",
+                                      "fieldName":  "indexed_at"
+                                  }
+                              ],
+                   "autoID":  false
+               },
+    "indexParams":  [
+                        {
+                            "metricType":  "COSINE",
+                            "params":  {
+                                           "index_type":  "AUTOINDEX"
+                                       },
+                            "indexName":  "identity_vector_idx",
+                            "fieldName":  "vector"
+                        }
+                    ],
+    "dbName":  "Assignment_BDA"
+}
