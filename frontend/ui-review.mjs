@@ -162,6 +162,7 @@ async function checkDetails(dropdown, card, candidate) {
 }
 
 await mkdir(output, { recursive: true });
+await mkdir(path.join(root, 'eval_reports'), { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 const screenshots = [];
 try {
@@ -242,7 +243,7 @@ try {
     },
     screenshots,
   };
-  const reportPath = path.join(root, 'evals', 'reports', 'browser-ui-review.json');
+  const reportPath = path.join(root, 'eval_reports', 'browser-ui-review.json');
   await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
   console.log(JSON.stringify(report, null, 2));
 } finally {

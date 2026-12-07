@@ -19,7 +19,7 @@ LEAD = 'l1'
 REP = 'r2'
 LEAD_SOURCE = 'crm:lead:l1'
 CACHE = ROOT / '.cache' / 'crm-demo'
-REPORTS = ROOT / 'evals' / 'reports'
+REPORTS = ROOT / 'eval_reports'
 
 
 def require(condition, message):

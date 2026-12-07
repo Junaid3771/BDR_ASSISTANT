@@ -2,6 +2,7 @@ import {chromium} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve('..');
+fs.mkdirSync(path.join(root,'eval_reports'),{recursive:true});
 const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(l=>/^[A-Za-z_][A-Za-z0-9_]*=/.test(l)).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1).trim().replace(/^[\'"]|[\'"]$/g,'')]}));
 const dir=path.join(root,'.cache','ui');fs.mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({channel:'msedge',headless:true});
@@ -42,5 +43,5 @@ try{
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw new Error('Mobile horizontal overflow');
  if(errors.length)throw new Error('Browser JavaScript errors: '+errors.length);
  const result={real_logins:logins,typed_username:true,obsolete_copy_removed:true,chat_rendering_fixture:true,live_submission_with_request_id:submitted.length===1,mobile_no_overflow:true,javascript_errors:errors.length,live_provider_tested:false};
- fs.writeFileSync(path.join(root,'evals','reports','browser-latest.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+ fs.writeFileSync(path.join(root,'eval_reports','browser-latest.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser.close()}

@@ -120,7 +120,7 @@ async def main(group):
               'groups': {}}
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     groups = ('public', 'crm') if group == 'all' else (group,)
-    file = ROOT / 'evals' / 'reports' / f'public-workflows-{stamp}.json'
+    file = ROOT / 'eval_reports' / f'public-workflows-{stamp}.json'
     try:
         with tempfile.TemporaryDirectory(prefix='bdr-public-eval-') as folder:
             for name in groups:
@@ -128,6 +128,7 @@ async def main(group):
     except Exception as exc:
         report['error_type'] = type(exc).__name__
     finally:
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'report': file.name, 'results': {key: value['status'] for key, value in report['groups'].items()}}))
     return bool(report.get('error_type')) or any(section['status'] != 'pass' for section in report['groups'].values())

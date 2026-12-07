@@ -10,7 +10,8 @@ src/*.egg-info/
 .deepeval/
 .cache/
 /eval_reports/
-/AI eval results/
+/AI eval results/*
+!/AI eval results/latest-10.xlsx
 __pycache__/
 *.pyc
 *.log

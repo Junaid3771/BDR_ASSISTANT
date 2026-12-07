@@ -150,12 +150,12 @@ def save_report(rows,traces,args,started):
     settings=Settings();stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     report={'started_at':started,'finished_at':datetime.now(timezone.utc).isoformat(),'model':settings.model,'fallback_models':settings.fallback_models,'judge_model':settings.model if args.judge else None,
             'method':'Configured to use real Gemini generation/embeddings and local CRM APIs on isolated synthetic databases; no mocked model. Only steps actually reached were exercised. Same-model AI grading is advisory, not independent certification.',
-            'serpapi_configured':bool(settings.serp_key),'suite_question_count':sum(len(c['steps']) for c in json.loads((ROOT/'evals/cases/live.json').read_text(encoding='utf-8'))),'questions':len(rows),'passed':sum(r['status']=='pass' for r in rows),'functional_passed':sum(r['functional_pass'] for r in rows),
+            'serpapi_configured':bool(settings.serp_key),'suite_question_count':sum(len(c['steps']) for c in json.loads((ROOT/'tests/fixtures/legacy_eval_cases/live.json').read_text(encoding='utf-8'))),'questions':len(rows),'passed':sum(r['status']=='pass' for r in rows),'functional_passed':sum(r['functional_pass'] for r in rows),
             'provider_errors':sum(r['status']=='provider_error' for r in rows),'tracing':traces,'results':rows,
             'source_hashes':getattr(args,'source_hashes',{}),
             'infrastructure_warnings':getattr(args,'infrastructure_warnings',[]),
             'limits':['No exhaustive edge-case or production certification.','Same-model judge can miss errors and is not human review.','One local run does not establish SLA, latency percentiles or load capacity.','Synthetic .example seed domains cannot support real public company attribution.']}
-    out=ROOT/'evals/reports';out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/'eval_reports';out.mkdir(parents=True,exist_ok=True)
     payload=json.dumps(report,indent=2,ensure_ascii=False)
     for filename in [f'live-{stamp}.json','live-latest.json']:(out/filename).write_text(payload,encoding='utf-8')
     lines=['# Live AI evaluation report','',f"Model: {settings.model}. Questions: {len(rows)}. Full passes: {report['passed']}. Functional passes: {report['functional_passed']}. Provider errors: {report['provider_errors']}.",'',report['method'],'',f"Trace tree verification: {traces['status']}.",'','| Case | Question | Actual | Status | Seconds |','|---|---|---|---|---:|']
@@ -177,11 +177,11 @@ def save_report(rows,traces,args,started):
     if len(rows)==report['suite_question_count']:
         for suffix,content in [('json',payload),('md',markdown),('html',page)]:
             (out/('live-full-latest.'+suffix)).write_text(content,encoding='utf-8')
-    print(json.dumps({'report':str(out/'live-latest.html'),'suite_question_count':sum(len(c['steps']) for c in json.loads((ROOT/'evals/cases/live.json').read_text(encoding='utf-8'))),'questions':len(rows),'passed':report['passed'],'provider_errors':report['provider_errors'],'tracing':traces['status']}),flush=True)
+    print(json.dumps({'report':str(out/'live-latest.html'),'suite_question_count':sum(len(c['steps']) for c in json.loads((ROOT/'tests/fixtures/legacy_eval_cases/live.json').read_text(encoding='utf-8'))),'questions':len(rows),'passed':report['passed'],'provider_errors':report['provider_errors'],'tracing':traces['status']}),flush=True)
 
 
 async def main(args):
-    cases=json.loads((ROOT/'evals/cases/live.json').read_text(encoding='utf-8'))
+    cases=json.loads((ROOT/'tests/fixtures/legacy_eval_cases/live.json').read_text(encoding='utf-8'))
     if args.only:cases=[c for c in cases if c['id'] in args.only.split(',')]
     if not cases:raise SystemExit('No matching cases')
     if args.validate_only:
@@ -209,7 +209,7 @@ async def main(args):
     except (httpx.HTTPError,ValueError,RuntimeError):
         args.infrastructure_warnings.append('Milvus preflight unavailable. Discovery may use its live permission-scoped lexical fallback; vector retrieval is not verified by this run.')
         print(json.dumps({'warning':args.infrastructure_warnings[-1]}),flush=True)
-    args.source_hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['src/bdr_assistant/workflow.py','src/bdr_assistant/providers.py','evals/cases/live.json']}
+    args.source_hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['src/bdr_assistant/workflow.py','src/bdr_assistant/providers.py','tests/fixtures/legacy_eval_cases/live.json']}
     started=datetime.now(timezone.utc).isoformat();rows=[]
     with tempfile.TemporaryDirectory(prefix='bdr-live-eval-') as folder:
         for case in cases:

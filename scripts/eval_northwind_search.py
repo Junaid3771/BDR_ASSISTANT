@@ -184,7 +184,7 @@ async def main():
                   'and search/cache results. Temporary seeded SQLite and separate Milvus collection name.',
         'status': 'incomplete', 'turns': [], 'checks': {},
     }
-    output = ROOT / 'evals' / 'reports' / f'northwind-search-exact-{stamp}.json'
+    output = ROOT / 'eval_reports' / f'northwind-search-exact-{stamp}.json'
     try:
         with tempfile.TemporaryDirectory(prefix='bdr-northwind-eval-') as folder:
             await run(folder, report)
@@ -192,6 +192,7 @@ async def main():
         report['status'] = 'fail'
         report['error_type'] = type(exc).__name__
     finally:
+        output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         flush_traces()
     print(json.dumps({'report': output.name, 'status': report['status'], 'checks': report['checks']}))

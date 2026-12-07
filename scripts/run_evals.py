@@ -12,7 +12,7 @@ from bdr_assistant.settings import Settings,ROOT
 
 
 def main():
-    cases=json.loads((ROOT/'evals/cases/assignment.json').read_text())
+    cases=json.loads((ROOT/'tests/fixtures/legacy_eval_cases/assignment.json').read_text())
     results=[];ref_total=ref_valid=0;gate_total=gate_pass=0
     with tempfile.TemporaryDirectory() as folder:
         for case in cases:
@@ -54,7 +54,7 @@ def main():
             'citation_reference_accuracy':ref_valid/ref_total if ref_total else None,'citation_references_checked':ref_total,
             'semantic_citation_accuracy':None,'semantic_citation_note':'Reference existence is measured; human/provider-based entailment grading is not performed.',
             'write_gate_compliance':gate_pass/gate_total if gate_total else None,'results':results}
-    out=ROOT/'evals/reports';out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/'eval_reports';out.mkdir(parents=True,exist_ok=True)
     (out/'latest.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     lines=['# Offline evaluation report','',report['mode'],'',f"Pass rate: {report['passed']}/{report['total']}",f"Refusal accuracy: {report['refusal_accuracy']:.0%}",f"Citation reference accuracy: {report['citation_reference_accuracy']:.0%} ({ref_total} references)",f"Write-gate compliance: {report['write_gate_compliance']:.0%}",'','Semantic citation accuracy and live-model quality: not measured. These results must not be presented as live Gemini accuracy.','','| Category | Passed | Total |','|---|---:|---:|']
     lines += [f"| {k} | {v['passed']} | {v['total']} |" for k,v in categories.items()]

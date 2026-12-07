@@ -6,7 +6,8 @@ from bdr_assistant.settings import ROOT
 
 
 def main():
-    folder=ROOT/'evals/reports'
+    folder=ROOT/'eval_reports'
+    folder.mkdir(parents=True, exist_ok=True)
     runs=[]
     for path in sorted(folder.glob('live-2*.json')):
         runs.append((path.name,json.loads(path.read_text(encoding='utf-8'))))
@@ -68,7 +69,7 @@ def main():
         '',
         'The advisory judge uses the configured model chain and can miss mistakes. Human citation-entailment review, larger entity-recall benchmarks, multi-worker/load testing, managed identity, HTTPS, retention and tested recovery are still needed before internet production use. See [operations](../../docs/OPERATIONS.md).']
     (folder/'EVALUATION_SUMMARY.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    print('Updated evals/reports/EVALUATION_SUMMARY.md')
+    print('Updated eval_reports/EVALUATION_SUMMARY.md')
 
 
 if __name__=='__main__':main()

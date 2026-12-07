@@ -71,6 +71,7 @@ async function loadFixture(page) {
 }
 
 await mkdir(output, { recursive: true });
+await mkdir(path.join(root, 'eval_reports'), { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 950 } });
@@ -173,7 +174,7 @@ try {
     },
     screenshots,
   };
-  await writeFile(path.join(root, 'evals', 'reports', 'browser-citation-review.json'), JSON.stringify(report, null, 2) + '\n');
+  await writeFile(path.join(root, 'eval_reports', 'browser-citation-review.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 } finally {
   await browser.close();

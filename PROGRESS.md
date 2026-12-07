@@ -401,3 +401,6 @@ User requested a fresh document containing only the architecture explanation and
 
 ## 2026-12-07 README simplified
 Rewrote README.md at user request to focus on features, high-level boxed architecture, first-time setup and separate frontend/backend startup commands. Removed named model provider and historical evaluation/operational detail. Checked launcher contents, referenced paths and absence of Gemini mentions. Documentation only; no runtime tests or services launched. Next continue design discussion.
+
+## 2026-12-07 Evaluation folder cleanup
+Removed the legacy evals directory from the assignment tree. Retained required case fixtures under tests/fixtures/legacy_eval_cases and redirected diagnostic report writers to ignored eval_reports. Historical reports are preserved locally under eval_reports/legacy. AI eval results/latest-10.xlsx is eligible for Git, and other generated workbooks remain ignored. Opened workbook XML and checked for configured credential values and common credential patterns with no matches. Thirteen offline evaluations passed, 14 legacy live fixtures validated without model calls, and JavaScript syntax and Git whitespace checks passed. The user will commit and push.

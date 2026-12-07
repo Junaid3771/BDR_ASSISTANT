@@ -38,7 +38,8 @@ async def main():
     result={'checks':checks,'local_ready':all(v for k,v in checks.items() if k!='serpapi_configured'),
             'ai_readiness':'Not inferred from credentials. See live AI evaluation report for actual generation/quota results.',
             'public_research_ready':checks['serpapi_configured']}
-    print(json.dumps(result,indent=2));(ROOT/'evals/reports/setup-latest.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+    (ROOT/'eval_reports').mkdir(parents=True, exist_ok=True)
+    print(json.dumps(result,indent=2));(ROOT/'eval_reports/setup-latest.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 
 
 if __name__=='__main__':asyncio.run(main())

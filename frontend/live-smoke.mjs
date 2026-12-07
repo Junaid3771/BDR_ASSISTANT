@@ -2,6 +2,7 @@ import {chromium} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve('..');
+fs.mkdirSync(path.join(root,'eval_reports'),{recursive:true});
 const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(l=>/^[A-Za-z_][A-Za-z0-9_]*=/.test(l)).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1).trim().replace(/^[\'"]|[\'"]$/g,'')]}));
 const browser=await chromium.launch({channel:'msedge',headless:true});const turns=[];
 try{
@@ -26,6 +27,6 @@ try{
  if(errors.length)throw new Error('Browser JavaScript errors');
  const ids=turns.map(t=>t.trace_id);if(new Set(ids).size!==3||ids.some(x=>!x))throw new Error('Distinct trace IDs missing');
  const report={passed:true,real_login:true,real_gemini:true,real_crm:true,target_confirmed:true,research:true,followup:true,distinct_trace_per_turn:true,javascript_errors:errors.length,turns};
- fs.writeFileSync(path.join(root,'evals','reports','browser-live-latest.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,research:true,followup:true,trace_ids:ids}));
-}catch(error){fs.writeFileSync(path.join(root,'evals','reports','browser-live-latest.json'),JSON.stringify({passed:false,error:error.message,turns},null,2));throw error}
+ fs.writeFileSync(path.join(root,'eval_reports','browser-live-latest.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,research:true,followup:true,trace_ids:ids}));
+}catch(error){fs.writeFileSync(path.join(root,'eval_reports','browser-live-latest.json'),JSON.stringify({passed:false,error:error.message,turns},null,2));throw error}
 finally{await browser.close()}

@@ -46,7 +46,7 @@ questions, expected outcomes, actual responses, PASS/FAIL and reasons. Complete
 run evidence is inside the same workbook in a hidden Evidence sheet.
 
 No JSON, logs, separate component reports or permanent test databases are created.
-Reports and temporary caches are Git-ignored. A handled interruption can produce a
+The submitted latest-10.xlsx is trackable. Other generated reports and temporary caches are Git-ignored. A handled interruption can produce a
 partial workbook: uncompleted cases show FAIL with an explicit reason. A forced
 process termination can prevent the final report from being written.
 

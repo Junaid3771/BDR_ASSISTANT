@@ -195,7 +195,7 @@ async def main(cases):
                   'using temporary seeded SQLite with isolated fixture-only changes. No model judge.',
         'cases': {},
     }
-    output = ROOT / 'evals' / 'reports' / f'icp-evidence-live-{stamp}.json'
+    output = ROOT / 'eval_reports' / f'icp-evidence-live-{stamp}.json'
     try:
         with tempfile.TemporaryDirectory(prefix='bdr-icp-eval-') as folder:
             for case in cases:
@@ -208,6 +208,7 @@ async def main(cases):
                 print(json.dumps({'case': case, 'status': section['status'], 'checks': section['checks']}),
                       flush=True)
     finally:
+        output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         flush_traces()
     print(json.dumps({'report': output.name}))

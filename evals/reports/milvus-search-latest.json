@@ -1,7 +1,0 @@
-{
-  "verified_at": "2026-12-06T06:28:44.715123+00:00",
-  "method": "Read-only Milvus REST query and filtered vector search using one stored vector as the query. No embedding calls, data changes, or raw records retained.",
-  "status": "pass",
-  "stored_vector_available": true,
-  "filtered_vector_search_returned_expected_id": true
-}

@@ -189,7 +189,8 @@ async def main(cases, concurrency):
     flush_traces()
     counts = {status: sum(row['status'] == status for row in rows)
               for status in ('pass', 'fail', 'provider_error', 'runtime_error')}
-    reports = ROOT / 'evals' / 'reports'
+    reports = ROOT / 'eval_reports'
+    reports.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc)
     payload = {'run_at': stamp.isoformat(), 'counts': counts, 'cases': rows}
     report = 'scope-' + stamp.strftime('%Y%m%dT%H%M%SZ')
