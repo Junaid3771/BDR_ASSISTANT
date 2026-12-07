@@ -1,0 +1,1091 @@
+{
+  "status": "pass",
+  "distinct_trace_per_turn": true,
+  "traces": [
+    {
+      "trace_id": "c860a65a3682869b81937ddfc8aa0dfc",
+      "passed": true,
+      "observations": 25,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "920c2746b8aac4d2",
+          "parent": "2a2acecd4ee834e9"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "2a2acecd4ee834e9",
+          "parent": "c18964d2af3aeab3"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "c18964d2af3aeab3",
+          "parent": "b8ec6406f35fd000"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "b8ec6406f35fd000",
+          "parent": "61f46fb19a017ab0"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "4be65bb41cc951cd",
+          "parent": "24b50d7094407153"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "24b50d7094407153",
+          "parent": "db811da8bdb55e7b"
+        },
+        {
+          "name": "Match requested CRM entity",
+          "model": "",
+          "id": "db811da8bdb55e7b",
+          "parent": "61f46fb19a017ab0"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "6e3eb85363772387",
+          "parent": "d5bfa3562b4b63eb"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "da38f94badee81df",
+          "parent": "88b2551da7bb3e6a"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "88b2551da7bb3e6a",
+          "parent": "d5bfa3562b4b63eb"
+        },
+        {
+          "name": "Embed CRM identity or search query",
+          "model": "",
+          "id": "0ef55c0d05fce043",
+          "parent": "6249ac258c63aeef"
+        },
+        {
+          "name": "Find accessible CRM identities (hybrid search)",
+          "model": "",
+          "id": "6249ac258c63aeef",
+          "parent": "d5bfa3562b4b63eb"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "b6017352cd552fe7",
+          "parent": "d5bfa3562b4b63eb"
+        },
+        {
+          "name": "CRM API: POST /api/entities/search",
+          "model": "",
+          "id": "d5bfa3562b4b63eb",
+          "parent": "61f46fb19a017ab0"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "6ecec3d751f6ef37",
+          "parent": "1b6b2fd214267d11"
+        },
+        {
+          "name": "Generate with gemini-3.8-flash",
+          "model": "gemini-3.8-flash",
+          "id": "ad863f2e75e9b6b7",
+          "parent": "1b6b2fd214267d11"
+        },
+        {
+          "name": "Generate with gemini-4-hydrogen",
+          "model": "gemini-4-hydrogen",
+          "id": "eb03709a4ac14805",
+          "parent": "1b6b2fd214267d11"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "1b6b2fd214267d11",
+          "parent": "a3d31355603ca859"
+        },
+        {
+          "name": "Classify request and rewrite search queries",
+          "model": "",
+          "id": "a3d31355603ca859",
+          "parent": "61f46fb19a017ab0"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "6ead00567ebb7abc",
+          "parent": "13b31e99a65a4001"
+        },
+        {
+          "name": "CRM API: POST /api/entities/hints",
+          "model": "",
+          "id": "13b31e99a65a4001",
+          "parent": "61f46fb19a017ab0"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "7b210baacd63dd79",
+          "parent": "35ee97f4239e59d2"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "35ee97f4239e59d2",
+          "parent": "61f46fb19a017ab0"
+        },
+        {
+          "name": "Understand request and choose workflow",
+          "model": "",
+          "id": "61f46fb19a017ab0",
+          "parent": "ecc4e34c317fa4de"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "ecc4e34c317fa4de",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "trace_id": "563b6f19c4fa892b87a643c2024c0939",
+      "passed": true,
+      "observations": 35,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "a9d0eadf06edc98e",
+          "parent": "4a1f6323a65f843f"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "4a1f6323a65f843f",
+          "parent": "6e5c0d591cf0b66e"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "e3c2efbf1f5e8adf",
+          "parent": "7994ea2b61e1d95d"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "6e5c0d591cf0b66e",
+          "parent": "e3c2efbf1f5e8adf"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "fa8b3e746e349c27",
+          "parent": "1013cee6d9129fb3"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "2b3b2da6276bd788",
+          "parent": "fa8b3e746e349c27"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "b8bb003249dd23e5",
+          "parent": "6db607dd1cfd7e27"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "6db607dd1cfd7e27",
+          "parent": "1013cee6d9129fb3"
+        },
+        {
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "60258c539af1b4b8",
+          "parent": "940104a751219978"
+        },
+        {
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "940104a751219978",
+          "parent": "1013cee6d9129fb3"
+        },
+        {
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "bd1833da3f60f912",
+          "parent": "b09c88b591daeea3"
+        },
+        {
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "b09c88b591daeea3",
+          "parent": "1013cee6d9129fb3"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "cd752b5b87b2245d",
+          "parent": "1013cee6d9129fb3"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "4dc040bb3686e059",
+          "parent": "cd752b5b87b2245d"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "e01fb68fb834624a",
+          "parent": "1013cee6d9129fb3"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "3d615fc2d05368cb",
+          "parent": "e01fb68fb834624a"
+        },
+        {
+          "name": "Compose answer with verified source references",
+          "model": "",
+          "id": "1013cee6d9129fb3",
+          "parent": "7994ea2b61e1d95d"
+        },
+        {
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "ec929df4106f26bf",
+          "parent": "0bb9f9d0da1c0ad5"
+        },
+        {
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "0bb9f9d0da1c0ad5",
+          "parent": "68cac1ba96b45f14"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "eb9a05fd342d044f",
+          "parent": "d49d1883cd17472e"
+        },
+        {
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "fd2d311b2a036d2c",
+          "parent": "a1823afb4d9f0a7b"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "d49d1883cd17472e",
+          "parent": "68cac1ba96b45f14"
+        },
+        {
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "a1823afb4d9f0a7b",
+          "parent": "68cac1ba96b45f14"
+        },
+        {
+          "name": "Gather current CRM and public evidence",
+          "model": "",
+          "id": "68cac1ba96b45f14",
+          "parent": "7994ea2b61e1d95d"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "d153e5b922a3500a",
+          "parent": "5422e0f105144e11"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "5422e0f105144e11",
+          "parent": "75f7d970cd660176"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "75f7d970cd660176",
+          "parent": "12d6dc91cdff3eb0"
+        },
+        {
+          "name": "Sales workflow: research brief",
+          "model": "",
+          "id": "7994ea2b61e1d95d",
+          "parent": "9d8ee7544d7e6d45"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "12d6dc91cdff3eb0",
+          "parent": "7994ea2b61e1d95d"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "9658ab6f5a83333c",
+          "parent": "195fe3955f04dbe1"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "16b7f41f7d4806e2",
+          "parent": "9658ab6f5a83333c"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "195fe3955f04dbe1",
+          "parent": "957eab89a4b5b476"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "957eab89a4b5b476",
+          "parent": "9d8ee7544d7e6d45"
+        },
+        {
+          "name": "Confirm selected account and contact",
+          "model": "",
+          "id": "9d8ee7544d7e6d45",
+          "parent": "1f0492dc6144ee3d"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "1f0492dc6144ee3d",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "trace_id": "c3c0e918640c8f6da8490aaaf3b8c8c3",
+      "passed": true,
+      "observations": 42,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "bfc19b84141aecf4",
+          "parent": "9f47e8f316d76790"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "9f47e8f316d76790",
+          "parent": "b07a675e293dc5e9"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "b07a675e293dc5e9",
+          "parent": "55f0a48ded017474"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "55f0a48ded017474",
+          "parent": "dda0a701079e6453"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "c505b166ce613330",
+          "parent": "83e5681d3c29ed3d"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "83e5681d3c29ed3d",
+          "parent": "7f6d987cb27825a3"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "b01adf4d7db9c099",
+          "parent": "2a0cc97ec1eb04b3"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "2a0cc97ec1eb04b3",
+          "parent": "7f6d987cb27825a3"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "9d9d943f485d5746",
+          "parent": "13bab1e7ab51555b"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "13bab1e7ab51555b",
+          "parent": "7f6d987cb27825a3"
+        },
+        {
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "8ad01c44aa52aefb",
+          "parent": "41b50ab82a873ce7"
+        },
+        {
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "41b50ab82a873ce7",
+          "parent": "7f6d987cb27825a3"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "c32e9347db46990c",
+          "parent": "7f6d987cb27825a3"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "39054a2d9fad64d5",
+          "parent": "c32e9347db46990c"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "7e8b6752a1eb9f09",
+          "parent": "4698fa3b7b0ca725"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "4698fa3b7b0ca725",
+          "parent": "7f6d987cb27825a3"
+        },
+        {
+          "name": "Compose answer with verified source references",
+          "model": "",
+          "id": "7f6d987cb27825a3",
+          "parent": "dda0a701079e6453"
+        },
+        {
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "724af1dc2c5d6b7e",
+          "parent": "a025796ef9226752"
+        },
+        {
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "a025796ef9226752",
+          "parent": "c8202ed6ee1602df"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "e6d37f0d985ae860",
+          "parent": "d8b7852dec38a913"
+        },
+        {
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "c4eec447c7289d7d",
+          "parent": "859ea5591dd8c22b"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "d8b7852dec38a913",
+          "parent": "c8202ed6ee1602df"
+        },
+        {
+          "name": "Gather current CRM and public evidence",
+          "model": "",
+          "id": "c8202ed6ee1602df",
+          "parent": "dda0a701079e6453"
+        },
+        {
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "859ea5591dd8c22b",
+          "parent": "c8202ed6ee1602df"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "e83e8c48bb22c9ad",
+          "parent": "f36a47576c824f19"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "f36a47576c824f19",
+          "parent": "444c200ebbe1833e"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "5a7d358292625d7f",
+          "parent": "dda0a701079e6453"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "444c200ebbe1833e",
+          "parent": "5a7d358292625d7f"
+        },
+        {
+          "name": "Sales workflow: research brief",
+          "model": "",
+          "id": "dda0a701079e6453",
+          "parent": "96d99b8c43176957"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "398077ab9535d820",
+          "parent": "1fe5e4f4c0fb9046"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "245f2b599735eab2",
+          "parent": "398077ab9535d820"
+        },
+        {
+          "name": "Classify request and rewrite search queries",
+          "model": "",
+          "id": "1fe5e4f4c0fb9046",
+          "parent": "96d99b8c43176957"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "9ca52dc338376e2c",
+          "parent": "b2889d2ae7bcfb00"
+        },
+        {
+          "name": "CRM API: POST /api/entities/hints",
+          "model": "",
+          "id": "b2889d2ae7bcfb00",
+          "parent": "96d99b8c43176957"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "b1e65ecdc346b005",
+          "parent": "96d99b8c43176957"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "2df8cbf5df4bea70",
+          "parent": "b1e65ecdc346b005"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "33ab1740e4ba1c2b",
+          "parent": "a37f233c241de2c7"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "a37f233c241de2c7",
+          "parent": "8b942d4d1da0a932"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "8b942d4d1da0a932",
+          "parent": "4ab833a3c10c31b4"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "4ab833a3c10c31b4",
+          "parent": "96d99b8c43176957"
+        },
+        {
+          "name": "Understand request and choose workflow",
+          "model": "",
+          "id": "96d99b8c43176957",
+          "parent": "48d884fd8f565aeb"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "48d884fd8f565aeb",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "trace_id": "d178d34e6d97e2554394fd68454631dd",
+      "passed": true,
+      "observations": 38,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "8ae9e63098f59f1f",
+          "parent": "886dc595d1390ef7"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "655209206ff6842c",
+          "parent": "8ae9e63098f59f1f"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "99fa93543989533c",
+          "parent": "7f5f699f0785df8b"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "886dc595d1390ef7",
+          "parent": "99fa93543989533c"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "ab95050ef49d8665",
+          "parent": "38c053da314983b2"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "38c053da314983b2",
+          "parent": "6089ce8e52ce0f75"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "218720bd652f9c18",
+          "parent": "4fe618ecc212af8d"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "4fe618ecc212af8d",
+          "parent": "6089ce8e52ce0f75"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "ca29068e8cb85668",
+          "parent": "6089ce8e52ce0f75"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "8a69d209d23cab0b",
+          "parent": "ca29068e8cb85668"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "dd68e715649f53fe",
+          "parent": "06e5b5ec16f9e256"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "06e5b5ec16f9e256",
+          "parent": "6089ce8e52ce0f75"
+        },
+        {
+          "name": "Compose answer with verified source references",
+          "model": "",
+          "id": "6089ce8e52ce0f75",
+          "parent": "7f5f699f0785df8b"
+        },
+        {
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "6c1e43532fad2cd2",
+          "parent": "5bedd07ff66da4f1"
+        },
+        {
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "5bedd07ff66da4f1",
+          "parent": "33f7b8f8c47bc7f9"
+        },
+        {
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "12dd44bd5fe1d85f",
+          "parent": "c6d890253c69fd44"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "ab09bcef8e7b8eb1",
+          "parent": "e01e25614cae6aa2"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "e01e25614cae6aa2",
+          "parent": "33f7b8f8c47bc7f9"
+        },
+        {
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "c6d890253c69fd44",
+          "parent": "33f7b8f8c47bc7f9"
+        },
+        {
+          "name": "Gather current CRM and public evidence",
+          "model": "",
+          "id": "33f7b8f8c47bc7f9",
+          "parent": "7f5f699f0785df8b"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "f23fa42abea93f66",
+          "parent": "a302524454c8d038"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "7ae1e505c1734121",
+          "parent": "f23fa42abea93f66"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "a302524454c8d038",
+          "parent": "6dc707582d623146"
+        },
+        {
+          "name": "Sales workflow: research brief",
+          "model": "",
+          "id": "7f5f699f0785df8b",
+          "parent": "92e0ffb0d6728656"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "6dc707582d623146",
+          "parent": "7f5f699f0785df8b"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "751c271ee6e5a3d5",
+          "parent": "dcdba2613dc75c58"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "dcdba2613dc75c58",
+          "parent": "b3616195ad13b002"
+        },
+        {
+          "name": "Classify request and rewrite search queries",
+          "model": "",
+          "id": "b3616195ad13b002",
+          "parent": "92e0ffb0d6728656"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "dced6d4c7c5de156",
+          "parent": "f1951eace5e05668"
+        },
+        {
+          "name": "CRM API: POST /api/entities/hints",
+          "model": "",
+          "id": "f1951eace5e05668",
+          "parent": "92e0ffb0d6728656"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "3ee1bbcb443f179f",
+          "parent": "73c898044901b334"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "73c898044901b334",
+          "parent": "92e0ffb0d6728656"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "c2603e8a67e1a8f7",
+          "parent": "61aa1797a419f665"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "61aa1797a419f665",
+          "parent": "e901debe8b04bdff"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "e901debe8b04bdff",
+          "parent": "d022d1332dc6de1e"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "d022d1332dc6de1e",
+          "parent": "92e0ffb0d6728656"
+        },
+        {
+          "name": "Understand request and choose workflow",
+          "model": "",
+          "id": "92e0ffb0d6728656",
+          "parent": "2c8ef9238c525294"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "2c8ef9238c525294",
+          "parent": null
+        }
+      ]
+    },
+    {
+      "trace_id": "216c27a9c4c7c847f2572949895da061",
+      "passed": true,
+      "observations": 34,
+      "roots": 1,
+      "steps": [
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "2b5591983a2aaa5d",
+          "parent": "0985185d9676ac74"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "0985185d9676ac74",
+          "parent": "a72685c2475ef26c"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "aa1bb588887f3b14",
+          "parent": "bc597df2ac529815"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "a72685c2475ef26c",
+          "parent": "aa1bb588887f3b14"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "423c08103081bc9c",
+          "parent": "0f20d3df7cf56458"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "0f20d3df7cf56458",
+          "parent": "5edd1d3ab0d95881"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "8be0b59202c0f5f3",
+          "parent": "8a05ff0da061feb1"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "8a05ff0da061feb1",
+          "parent": "5edd1d3ab0d95881"
+        },
+        {
+          "name": "Compose answer with verified source references",
+          "model": "",
+          "id": "5edd1d3ab0d95881",
+          "parent": "bc597df2ac529815"
+        },
+        {
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "60cb235d881b5389",
+          "parent": "1d09a6417e32a216"
+        },
+        {
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "1d09a6417e32a216",
+          "parent": "87c47e28eab4b693"
+        },
+        {
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "70961e45d25a54ac",
+          "parent": "63b10d99eaee901c"
+        },
+        {
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "316707c70e8e4347",
+          "parent": "50338519b66109e5"
+        },
+        {
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "63b10d99eaee901c",
+          "parent": "87c47e28eab4b693"
+        },
+        {
+          "name": "Gather current CRM and public evidence",
+          "model": "",
+          "id": "87c47e28eab4b693",
+          "parent": "bc597df2ac529815"
+        },
+        {
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "50338519b66109e5",
+          "parent": "87c47e28eab4b693"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "caf67ba614f9e6df",
+          "parent": "5a88397a38d2a909"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "5a88397a38d2a909",
+          "parent": "5f7e5f72ce2aef45"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "6ea2553c39b30ad3",
+          "parent": "bc597df2ac529815"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "5f7e5f72ce2aef45",
+          "parent": "6ea2553c39b30ad3"
+        },
+        {
+          "name": "Sales workflow: research brief",
+          "model": "",
+          "id": "bc597df2ac529815",
+          "parent": "45eca23bb18cb009"
+        },
+        {
+          "name": "Generate with gemini-3.5-flash-lite",
+          "model": "gemini-3.5-flash-lite",
+          "id": "0100de096054b2b7",
+          "parent": "241f0022f7b37acf"
+        },
+        {
+          "name": "Choose an available free-tier model",
+          "model": "",
+          "id": "241f0022f7b37acf",
+          "parent": "939d55714a8ecafa"
+        },
+        {
+          "name": "Classify request and rewrite search queries",
+          "model": "",
+          "id": "939d55714a8ecafa",
+          "parent": "45eca23bb18cb009"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "cae3a09e3ae96ab1",
+          "parent": "f9e5bc86c050245a"
+        },
+        {
+          "name": "CRM API: POST /api/entities/hints",
+          "model": "",
+          "id": "f9e5bc86c050245a",
+          "parent": "45eca23bb18cb009"
+        },
+        {
+          "name": "Load permitted conversation context",
+          "model": "",
+          "id": "aac1af550c1fc2ca",
+          "parent": "45eca23bb18cb009"
+        },
+        {
+          "name": "CRM API: GET /conversations/a2b41d4e5ef548ed960fcb7433411f01/messages",
+          "model": "",
+          "id": "19f7f2e4f065f593",
+          "parent": "aac1af550c1fc2ca"
+        },
+        {
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "1a1743b0a078f264",
+          "parent": "340c7292587dc42f"
+        },
+        {
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "340c7292587dc42f",
+          "parent": "5685feed3b5c9566"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "5685feed3b5c9566",
+          "parent": "192f1581103b4f74"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "192f1581103b4f74",
+          "parent": "45eca23bb18cb009"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "ca219cdc3e64e155",
+          "parent": null
+        },
+        {
+          "name": "Understand request and choose workflow",
+          "model": "",
+          "id": "45eca23bb18cb009",
+          "parent": "ca219cdc3e64e155"
+        }
+      ]
+    }
+  ],
+  "no_serpapi_step_seen": true
+}

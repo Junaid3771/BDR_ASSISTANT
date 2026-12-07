@@ -11,14 +11,17 @@ from opentelemetry import context as otel_context
 from opentelemetry.propagate import extract
 
 from fastapi import FastAPI, Request, Depends, Query
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from .settings import Settings
 from .store import Store, now, uid, fingerprint
-from .contracts import Login, Chat, Selection, Confirmation, Search, Stage, Note, Task
+from .contracts import Login, Chat, Selection, Confirmation, ProposalRevision, Search, Stage, Note, Task
 from .crm_service import CRM, Problem, allowed_account, allowed_lead
 from .discovery import Discovery
 from .providers import Model, WebSearch
+from .prospect import matches_prospect, mentions_candidate
 from .workflow import Workflow
 from .observability import trace_chat_turn, flush_traces
 from .diagnostics import event
@@ -51,6 +54,14 @@ def create_app(settings=None, model=None, web=None):
         # Never echo submitted passwords, tokens or raw malformed inputs.
         return JSONResponse(status_code=422,content={'error':{'code':'VALIDATION_ERROR','message':'Request does not match the API schema.'}})
 
+    @app.exception_handler(StarletteHTTPException)
+    async def http_problem_handler(request,exc):
+        if not request.url.path.startswith('/api/'):
+            return await http_exception_handler(request,exc)
+        code={404:'NOT_FOUND',405:'METHOD_NOT_ALLOWED'}.get(exc.status_code,'HTTP_ERROR')
+        return JSONResponse(status_code=exc.status_code,headers=exc.headers,
+                            content={'error':{'code':code,'message':str(exc.detail)}})
+
     @app.middleware('http')
     async def audit_and_csrf(request,call_next):
         request.state.request_id=uid()
@@ -64,16 +75,17 @@ def create_app(settings=None, model=None, web=None):
                 response=await call_next(request)
             finally:
                 otel_context.detach(context_token)
+            actor=getattr(request.state,'rep_id',None)
+            event('http_request',request_id=request.state.request_id,method=request.method,path=request.url.path,status=response.status_code,rep_id=actor,duration_ms=round((time.perf_counter()-started)*1000,1))
+            if actor and request.url.path!='/health':
+                store.audit(actor,'request:'+request.method,{'path':request.url.path},str(response.status_code))
         except Exception as exc:
             event('unhandled_error',request_id=request.state.request_id,method=request.method,path=request.url.path,error_type=type(exc).__name__,status=500)
-            return JSONResponse(status_code=500,content={'error':{'code':'INTERNAL_ERROR','message':'Unexpected server error. See local diagnostic logs.','request_id':request.state.request_id}})
-        actor=getattr(request.state,'rep_id',None)
-        event('http_request',request_id=request.state.request_id,method=request.method,path=request.url.path,status=response.status_code,rep_id=actor,duration_ms=round((time.perf_counter()-started)*1000,1))
+            response=JSONResponse(status_code=500,
+                                  content={'error':{'code':'INTERNAL_ERROR','message':'Unexpected server error. See local diagnostic logs.'}})
         response.headers['X-Request-Id']=request.state.request_id
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Cache-Control']='no-store'
-        if actor and request.url.path!='/health':
-            store.audit(actor,'request:'+request.method,{'path':request.url.path},str(response.status_code))
         return response
 
     def authenticate(request:Request):
@@ -142,16 +154,46 @@ def create_app(settings=None, model=None, web=None):
     def activities(account_id:str,limit:Annotated[int,Query(ge=1,le=100)]=20,actor=Depends(crm_actor)):
         return app.state.crm.get_activities(actor,account_id,limit)
 
+    @app.get('/api/leads/{lead_id}/tasks')
+    def lead_tasks(lead_id:str,limit:Annotated[int,Query(ge=1,le=100)]=20,actor=Depends(crm_actor)):
+        return app.state.crm.get_tasks(actor,lead_id,limit)
+
+    @app.post('/api/entities/hints')
+    async def identity_hints(body:Search,actor=Depends(crm_actor)):
+        query=body.queries[0]
+        keys=('candidate_ref','name','domain','full_name','title','lead_id')
+        return {'hints':[{key: candidate[key] for key in keys}
+                         for candidate in app.state.crm.candidates(actor,query)
+                         if mentions_candidate(query,candidate)][:8]}
+
     @app.post('/api/entities/search')
     async def search(body:Search,actor=Depends(crm_actor)):
-        candidates=app.state.crm.candidates(actor,body.queries[0])
-        result=await app.state.discovery.search(candidates,body.queries,body.mode if settings.allow_test_fixtures else 'live')
+        candidates=app.state.crm.candidates(actor,body.queries[0],body.prospect)
+        eligible=candidates
+        known_company=False
+        if body.prospect:
+            eligible=[c for c in candidates if matches_prospect(c,body.prospect)]
+            if body.prospect.company or body.prospect.domain:
+                company=body.prospect.model_copy(update={'contact':None,'role':None})
+                known_company=any(matches_prospect(c,company) for c in candidates)
+        elif body.mode=='live' or not settings.allow_test_fixtures:
+            eligible=[c for c in candidates if mentions_candidate(body.queries[0],c)]
+        result=await app.state.discovery.search(eligible,body.queries,body.mode if settings.allow_test_fixtures else 'live')
+        if body.prospect and not result['candidates']:
+            result['candidates']=eligible[:8]
         result['candidates']=[app.state.crm.validate_target(actor,c) for c in result['candidates']]
+        result['has_accessible_records']=bool(candidates)
+        result['known_company']=known_company
+        if result['candidates']:
+            matched_refs={c['candidate_ref'] for c in result['candidates']}
+            result['alternatives']=[c for c in app.state.crm.candidates(actor)
+                                    if c['lead_id'] and c['candidate_ref'] not in matched_refs]
         return result
 
     @app.post('/api/entities/validate')
     def validate(target:dict,actor=Depends(crm_actor)):
-        if not {'candidate_ref','identity_hash'}<=target.keys():raise Problem(422,'VALIDATION_ERROR','Missing target reference.')
+        if not all(isinstance(target.get(key), str) and target[key].strip() for key in ('candidate_ref','identity_hash')):
+            raise Problem(422,'VALIDATION_ERROR','A target reference and identity hash are required.')
         return app.state.crm.validate_target(actor,target)
 
     def write_headers(request):
@@ -182,11 +224,24 @@ def create_app(settings=None, model=None, web=None):
         with store.connect(True) as db:db.execute('INSERT INTO conversations VALUES(?,?,?,?,NULL)',(ident,rep['id'],'New conversation',now()))
         return {'id':ident,'title':'New conversation'}
 
+    def proposal_state(content,proposal):
+        if content.get('kind') not in ('write_confirmation','partial'):
+            return content
+        status=proposal['status'] if proposal and proposal['expires_at']>time.time() else None
+        if content['kind']=='partial':
+            return {**content,'proposal_active':status=='approved' and content.get('retryable',True)}
+        return {**content,'proposal_active':status=='pending' and bool(content.get('review')),
+                'proposal_retry':status=='approved'}
+
     @app.get('/conversations/{cid}/messages')
     def history(cid:str,request:Request,rep=Depends(authenticate)):
         wf=Workflow(app,rep['id'],request.state.token,cid);wf.conversation()
         result=[]
         with store.connect() as db:
+            proposals={p['id']: p for p in db.execute(
+                "SELECT id,status,expires_at FROM pending WHERE conversation_id=? AND rep_id=? AND kind='write'",
+                (cid,rep['id']),
+            )}
             for r in db.execute('SELECT * FROM messages WHERE conversation_id=? ORDER BY created_at,id',(cid,)):
                 visible=True
                 for aid in json.loads(r['scopes']):
@@ -194,7 +249,9 @@ def create_app(settings=None, model=None, web=None):
                         if aid.startswith('lead:'):allowed_lead(db,rep['id'],aid[5:])
                         else:allowed_account(db,rep['id'],aid)
                     except Problem:visible=False
-                result.append({'id':r['id'],'role':r['role'],'content':json.loads(r['content']) if visible else {'kind':'refusal','text':'Earlier content hidden because current access has changed.'}})
+                content=json.loads(r['content']) if visible else {'kind':'refusal','text':'Earlier content hidden because current access has changed.'}
+                content=proposal_state(content,proposals.get(content.get('proposal_id')))
+                result.append({'id':r['id'],'role':r['role'],'content':content})
         return result
 
     async def handle(cid,request,rep,message,operation,client_request_id=None):
@@ -213,7 +270,10 @@ def create_app(settings=None, model=None, web=None):
                         for scope in saved['scopes']:
                             if scope.startswith('lead:'):allowed_lead(db,rep['id'],scope[5:])
                             else:allowed_account(db,rep['id'],scope)
-                        return saved['result']
+                        result=saved['result']
+                        proposal=db.execute('SELECT status,expires_at FROM pending WHERE id=? AND conversation_id=? AND rep_id=?',
+                                            (result.get('proposal_id'),cid,rep['id'])).fetchone()
+                        return proposal_state(result,proposal)
                     raise Problem(409,'TURN_IN_PROGRESS','This request is still processing or was interrupted. Reload the conversation before submitting a new message.')
             try:await asyncio.wait_for(app.state.turn_slots.acquire(),timeout=1)
             except asyncio.TimeoutError:raise Problem(429,'SERVER_BUSY','The assistant is busy. Please retry shortly.')
@@ -253,11 +313,15 @@ def create_app(settings=None, model=None, web=None):
 
     @app.post('/conversations/{cid}/select')
     async def select(cid:str,body:Selection,request:Request,rep=Depends(authenticate)):
-        return await handle(cid,request,rep,'Confirm target',lambda wf:wf.select(body.pending_id,body.candidate_ref),body.request_id)
+        return await handle(cid,request,rep,'Use selected record',lambda wf:wf.select(body.pending_id,body.candidate_ref),body.request_id)
 
     @app.post('/conversations/{cid}/confirm')
     async def confirm(cid:str,body:Confirmation,request:Request,rep=Depends(authenticate)):
         return await handle(cid,request,rep,'Confirm changes' if body.confirm else 'Cancel changes',lambda wf:wf.confirm(body.proposal_id,body.confirm),body.request_id)
+
+    @app.post('/conversations/{cid}/edit-proposal')
+    async def edit_proposal(cid:str,body:ProposalRevision,request:Request,rep=Depends(authenticate)):
+        return await handle(cid,request,rep,'Review edited changes',lambda wf:wf.edit_proposal(body.proposal_id,body.changes),body.request_id)
 
     # Five distinct use-case endpoints, sharing the same guarded workflow.
     def usecase_handler(workflow):

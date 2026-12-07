@@ -8,18 +8,20 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://localhost:5173',{waitUntil:'networkidle'});
  await page.getByLabel('Username',{exact:true}).fill('miguel');await page.getByLabel('Password',{exact:true}).fill(env.BDR_PASSWORD_R2);
- await page.getByRole('button',{name:'Open workspace'}).click();await page.getByRole('button',{name:'Sign out'}).waitFor();
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.getByRole('button',{name:'Sign out'}).waitFor();
  async function capture(suffix,action){const waiting=page.waitForResponse(r=>r.url().endsWith(suffix)&&r.request().method()==='POST',{timeout:170000});await action();const response=await waiting;const data=await response.json();turns.push(data);return data;}
  const question='What should I know about Northwind Traders before my first call with their VP of Operations?';
  await page.getByLabel('Message',{exact:true}).fill(question);
- const card=await capture('/messages',()=>page.getByRole('button',{name:'Send message'}).click());
+ const card=await capture('/messages',()=>page.getByRole('button',{name:'Send',exact:true}).click());
  if(card.kind!=='target_confirmation')throw new Error('Expected target card: '+(card.code||card.kind));
- const answer=await capture('/select',()=>page.getByRole('button',{name:'Confirm target'}).last().click());
+ const picker=page.getByRole('combobox',{name:'Available companies and contacts'});
+ await picker.selectOption({label:'Northwind Traders · Priya Shah'});
+ const answer=await capture('/select',()=>page.getByRole('button',{name:'Use this company and contact',exact:true}).click());
  if(answer.kind!=='answer')throw new Error('Expected researched answer: '+(answer.code||answer.kind));
  await page.getByText(answer.title,{exact:true}).waitFor();
  await page.screenshot({path:path.join(root,'.cache','ui','live-research-final.png'),fullPage:true});
  await page.getByLabel('Message',{exact:true}).fill('What outcome would make a pilot useful?');
- const follow=await capture('/messages',()=>page.getByRole('button',{name:'Send message'}).click());
+ const follow=await capture('/messages',()=>page.getByRole('button',{name:'Send',exact:true}).click());
  if(!['conversation','answer'].includes(follow.kind))throw new Error('Expected relevant follow-up: '+(follow.code||follow.kind));
  if(errors.length)throw new Error('Browser JavaScript errors');
  const ids=turns.map(t=>t.trace_id);if(new Set(ids).size!==3||ids.some(x=>!x))throw new Error('Distinct trace IDs missing');

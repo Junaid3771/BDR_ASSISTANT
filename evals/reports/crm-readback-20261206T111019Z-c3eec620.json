@@ -1,0 +1,94 @@
+{
+  "run": "20261206T111019Z-c3eec620",
+  "checks": {
+    "initial_crm_brief": true,
+    "initial_icp_pain_unknown": true,
+    "outreach_draft": true,
+    "stage_gated": true,
+    "stage_committed": true,
+    "note_gated": true,
+    "note_committed": true
+  },
+  "calls": [
+    {
+      "step": "New demo conversation",
+      "status": 200,
+      "kind": null,
+      "code": null,
+      "trace_id": null
+    },
+    {
+      "step": "Northwind CRM brief",
+      "status": 200,
+      "kind": "target_confirmation",
+      "code": null,
+      "trace_id": "8c0488ff8d45622e563aa7660c5c1b9e"
+    },
+    {
+      "step": "Northwind CRM brief target selection",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "49deaefd887077dc31c6ecf07c54ce0c"
+    },
+    {
+      "step": "initial_icp_pain_unknown",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "dff2b6eb41c8b8c999a2466fa6095e96"
+    },
+    {
+      "step": "Northwind outreach draft",
+      "status": 200,
+      "kind": "draft",
+      "code": null,
+      "trace_id": "ba525506d22f42a1da03cf75c65c682a"
+    },
+    {
+      "step": "Propose stage",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "544e48acbdaaa8caf98a475bb96a2d53"
+    },
+    {
+      "step": "Confirm stage",
+      "status": 200,
+      "kind": "write_result",
+      "code": null,
+      "trace_id": "957f7bb8845a7e7ce5f76e4e7543014c"
+    },
+    {
+      "step": "Propose note",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "7819f8e1ca966fcc9020e88763d37313"
+    },
+    {
+      "step": "Confirm note",
+      "status": 200,
+      "kind": "write_result",
+      "code": null,
+      "trace_id": "b0188af16ad40152867c1611bbc0c915"
+    },
+    {
+      "step": "Propose task",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "26be00362f6f20a450ce0402df5ab1bd"
+    }
+  ],
+  "status": "failed",
+  "failure": "task proposal payload differs from the request.",
+  "restoration": {
+    "stage_restored": true,
+    "notes_removed": 1,
+    "tasks_removed": 0,
+    "proposals_cancelled": 1,
+    "baseline_matches": true,
+    "original_related_rows_match": true
+  }
+}

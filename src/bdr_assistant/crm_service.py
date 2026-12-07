@@ -3,6 +3,7 @@ import json
 import re
 import time
 from langfuse import observe
+from .prospect import company_match, contains_identity, domain_name
 from .store import fingerprint, now, uid
 
 STAGES = ['New', 'Contacted', 'Interested', 'Meeting Booked', 'Disqualified']
@@ -42,20 +43,20 @@ class CRM:
     def __init__(self, store):
         self.store = store
 
-    @observe()
+    @observe(name='Read permitted lead and account (get_lead)')
     def get_lead(self, rep_id, lead_id):
         with self.store.connect() as db:
             lead, account, contact = allowed_lead(db, rep_id, lead_id)
             return {**lead, 'account': account, 'contact': contact}
 
-    @observe()
+    @observe(name='Read permitted contact (get_contact)')
     def get_contact(self, rep_id, contact_id):
         with self.store.connect() as db:
             contact = row(db, 'contacts', contact_id)
             allowed_account(db, rep_id, contact['account_id'])
             return contact
 
-    @observe()
+    @observe(name='Read recent account activities (get_activities)')
     def get_activities(self, rep_id, account_id, limit):
         with self.store.connect() as db:
             allowed_account(db, rep_id, account_id)
@@ -66,13 +67,29 @@ class CRM:
                 ORDER BY a.occurred_at DESC,a.id DESC LIMIT ?''', (account_id, segment, limit+1)).fetchall()
             return {'items': [dict(x) for x in rows[:limit]], 'truncated': len(rows)>limit, 'limit': limit}
 
-    @observe()
-    def candidates(self, rep_id, query=''):
+    @observe(name='Read permitted lead tasks (get_tasks)')
+    def get_tasks(self, rep_id, lead_id, limit):
+        with self.store.connect() as db:
+            allowed_lead(db, rep_id, lead_id)
+            rows = db.execute('''SELECT * FROM tasks WHERE lead_id=?
+                ORDER BY (status='open') DESC, julianday(due_at), id LIMIT ?''',
+                (lead_id, limit+1)).fetchall()
+            return {'items': [dict(task) for task in rows[:limit]], 'truncated': len(rows)>limit, 'limit': limit}
+
+    @observe(name='Read accessible identity metadata (candidates)')
+    def candidates(self, rep_id, query='', prospect=None):
         with self.store.connect() as db:
             rep = row(db, 'reps', rep_id)
             # Exact-name denial stays inside the CRM; never return hidden candidates.
-            for r in db.execute('SELECT id,name,segment FROM accounts'):
-                if r['segment'] != rep['segment'] and r['name'].casefold() in query.casefold():
+            for r in db.execute('SELECT name,domain,segment FROM accounts WHERE segment<>?',(rep['segment'],)):
+                same_company=prospect and company_match(prospect.company,r['name'])
+                requested_domain=domain_name(prospect.domain) if prospect and prospect.domain else None
+                same_domain=requested_domain and requested_domain==domain_name(r['domain'] or '')
+                if contains_identity(query,r['name']) or contains_identity(query,r['domain']) or same_company or same_domain:
+                    raise Problem(403, 'FORBIDDEN_SEGMENT', 'Access denied for this segment.')
+            for r in db.execute('''SELECT c.full_name FROM contacts c JOIN accounts a ON a.id=c.account_id
+                                   WHERE a.segment<>?''',(rep['segment'],)):
+                if contains_identity(query,r['full_name']) or (prospect and contains_identity(r['full_name'],prospect.contact)):
                     raise Problem(403, 'FORBIDDEN_SEGMENT', 'Access denied for this segment.')
             for r in db.execute('SELECT l.id,l.segment FROM leads l'):
                 if r['segment'] != rep['segment'] and re.search(r'\b'+re.escape(r['id'])+r'\b', query, re.I):
@@ -96,7 +113,7 @@ class CRM:
                 if not any(x['candidate_ref']==item['candidate_ref'] for x in result): result.append(item)
             return result
 
-    @observe()
+    @observe(name='Validate current target and permission (validate_target)')
     def validate_target(self, rep_id, target):
         current = next((x for x in self.candidates(rep_id) if x['candidate_ref']==target['candidate_ref']), None)
         if not current:
@@ -105,22 +122,22 @@ class CRM:
             raise Problem(409, 'TARGET_CHANGED', 'The target changed. Please select it again.')
         return current
 
-    @observe()
+    @observe(name='Commit confirmed CRM operation (write)')
     def write(self, rep_id, action, lead_id, payload, key, proposal_id, operation_index):
-        if not key:
-            raise Problem(422, 'VALIDATION_ERROR', 'Idempotency-Key is required.')
-        if action=='stage' and payload['stage'] not in STAGES:
-            raise Problem(409, 'INVALID_STAGE', 'Unknown lead stage.')
-        if action=='task':
-            try:
-                due = datetime.fromisoformat(payload['due_at'].replace('Z','+00:00'))
-                if due.tzinfo is None: raise ValueError()
-            except ValueError:
-                raise Problem(422, 'VALIDATION_ERROR', 'due_at must include an explicit timezone.')
-        expected = {'action':action, 'lead_id':lead_id, 'payload':payload}
-        request_hash = fingerprint({'rep_id':rep_id, **expected})
         with self.store.connect(True) as db:
             lead, account, contact = allowed_lead(db, rep_id, lead_id)
+            if action=='stage' and payload['stage'] not in STAGES:
+                raise Problem(409, 'INVALID_STAGE', 'Unknown lead stage.')
+            if not key:
+                raise Problem(422, 'VALIDATION_ERROR', 'Idempotency-Key is required.')
+            if action=='task':
+                try:
+                    due = datetime.fromisoformat(payload['due_at'].replace('Z','+00:00'))
+                    if due.tzinfo is None: raise ValueError()
+                except ValueError:
+                    raise Problem(422, 'VALIDATION_ERROR', 'due_at must include an explicit timezone.')
+            expected = {'action':action, 'lead_id':lead_id, 'payload':payload}
+            request_hash = fingerprint({'rep_id':rep_id, **expected})
             # Check actor/scope before replaying stored response.
             previous = db.execute('SELECT response FROM idempotency_keys WHERE key=?',(key,)).fetchone()
             if previous:
@@ -140,9 +157,12 @@ class CRM:
             if plan['target']['account_id']!=account['id'] or plan['target']['contact_id']!=lead['contact_id']:
                 raise Problem(409,'TARGET_CHANGED','CRM relationships changed after the proposal.')
             if action=='stage':
+                if 'lead_version' in plan and (lead['updated_at']!=plan['lead_version'] or lead['stage']!=plan['current_stage']):
+                    raise Problem(409,'STAGE_CHANGED','The current sales stage has changed. Ask for a new proposal to review it.')
                 changed=lead['stage']!=payload['stage']
-                db.execute('UPDATE leads SET stage=?,updated_at=? WHERE id=?',(payload['stage'],now(),lead_id))
-                response={'id':lead_id,'stage':payload['stage'],'changed':changed}
+                updated_at=now()
+                db.execute('UPDATE leads SET stage=?,updated_at=? WHERE id=?',(payload['stage'],updated_at,lead_id))
+                response={'id':lead_id,'stage':payload['stage'],'changed':changed,'updated_at':updated_at}
             elif action=='note':
                 note_id=uid()
                 db.execute('INSERT INTO activities VALUES(?,?,?,?,?,?,?)',(note_id,lead_id,lead['contact_id'],'note',now(),payload['summary'],rep_id))

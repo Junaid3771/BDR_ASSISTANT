@@ -135,8 +135,12 @@ async def verify_traces(rows,settings):
                 response=await client.get('/api/public/v2/observations',params={'traceId':ident,'limit':100,'fields':'core,basic,model'})
                 response.raise_for_status();observations=response.json()['data'];present={x['id'] for x in observations}
                 roots=[x for x in observations if x.get('parentObservationId') is None]
-                valid=bool(observations) and len(roots)==1 and roots[0]['name']=='chat-turn' and all(x['traceId']==ident and (not x.get('parentObservationId') or x['parentObservationId'] in present) for x in observations)
+                valid=bool(observations) and len(roots)==1 and roots[0]['name']=='Chat turn' and all(x['traceId']==ident and (not x.get('parentObservationId') or x['parentObservationId'] in present) for x in observations)
                 reports.append({'trace_id':ident,'passed':valid,'observations':len(observations),'roots':len(roots),'steps':[{'name':x['name'],'model':x.get('model'),'id':x['id'],'parent':x.get('parentObservationId')} for x in observations]})
+            except httpx.ConnectError:
+                return {'status':'unavailable','distinct_trace_per_turn':len(ids)==sum(len(r['turns']) for r in rows),
+                        'reason':'Langfuse is unreachable; emitted trace IDs do not prove stored receipt.',
+                        'traces':reports,'unverified_trace_ids':[trace for trace in ids if trace not in {r['trace_id'] for r in reports}]}
             except Exception as exc:reports.append({'trace_id':ident,'passed':False,'error':type(exc).__name__})
     turns=[t for r in rows for t in r['turns']]
     return {'status':'pass' if reports and all(x['passed'] for x in reports) and len(ids)==len(turns) else 'fail','distinct_trace_per_turn':len(ids)==len(turns),'traces':reports}
@@ -149,6 +153,7 @@ def save_report(rows,traces,args,started):
             'serpapi_configured':bool(settings.serp_key),'suite_question_count':sum(len(c['steps']) for c in json.loads((ROOT/'evals/cases/live.json').read_text(encoding='utf-8'))),'questions':len(rows),'passed':sum(r['status']=='pass' for r in rows),'functional_passed':sum(r['functional_pass'] for r in rows),
             'provider_errors':sum(r['status']=='provider_error' for r in rows),'tracing':traces,'results':rows,
             'source_hashes':getattr(args,'source_hashes',{}),
+            'infrastructure_warnings':getattr(args,'infrastructure_warnings',[]),
             'limits':['No exhaustive edge-case or production certification.','Same-model judge can miss errors and is not human review.','One local run does not establish SLA, latency percentiles or load capacity.','Synthetic .example seed domains cannot support real public company attribution.']}
     out=ROOT/'evals/reports';out.mkdir(parents=True,exist_ok=True)
     payload=json.dumps(report,indent=2,ensure_ascii=False)
@@ -160,12 +165,18 @@ def save_report(rows,traces,args,started):
         for t in r['turns']:
             lines+=['',f"### {t['input']} ({t['latency_seconds']} seconds)",'','```json',json.dumps(t['response'],indent=2,ensure_ascii=False),'```']
     lines+=['','## Limits',*['- '+x for x in report['limits']]]
-    (out/'live-latest.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    if report['infrastructure_warnings']:
+        lines+=['','## Infrastructure limitations',*['- '+x for x in report['infrastructure_warnings']]]
+    markdown='\n'.join(lines)+'\n'
+    (out/'live-latest.md').write_text(markdown,encoding='utf-8')
     cards=[]
     for r in rows:
         cards.append('<details><summary><b>'+html.escape(r['status'].upper())+'</b> '+html.escape(r['case']+' / '+r['question'])+'</summary><p>Expected: '+html.escape(r['expected'])+'</p><pre>'+html.escape(json.dumps(r,indent=2,ensure_ascii=False))+'</pre></details>')
     page='<!doctype html><meta charset="utf-8"><title>Fieldnote live AI evaluation</title><style>body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:20px;background:#f7f8fa;color:#18251f}details{background:white;border:1px solid #d4ded8;border-radius:8px;padding:16px;margin:12px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}b{color:#174a38}</style><h1>Live AI evaluation</h1><p>'+html.escape(f"{report['passed']}/{len(rows)} full passes; {report['functional_passed']} functional passes; {report['provider_errors']} provider errors. Trace verification: {traces['status']}.")+'</p><p>'+html.escape(report['method'])+'</p>'+''.join(cards)
     (out/'live-latest.html').write_text(page,encoding='utf-8')
+    if len(rows)==report['suite_question_count']:
+        for suffix,content in [('json',payload),('md',markdown),('html',page)]:
+            (out/('live-full-latest.'+suffix)).write_text(content,encoding='utf-8')
     print(json.dumps({'report':str(out/'live-latest.html'),'suite_question_count':sum(len(c['steps']) for c in json.loads((ROOT/'evals/cases/live.json').read_text(encoding='utf-8'))),'questions':len(rows),'passed':report['passed'],'provider_errors':report['provider_errors'],'tracing':traces['status']}),flush=True)
 
 
@@ -184,14 +195,20 @@ async def main(args):
         return
     settings=Settings()
     collection=settings.collection+'_eval'
-    async with httpx.AsyncClient(timeout=15) as infrastructure:
-        headers={'Authorization':'Bearer '+settings.milvus_token} if settings.milvus_token else {}
-        payload=json.loads((ROOT/'config/milvus-collection.rest.json').read_text(encoding='utf-8-sig'))
-        payload.update(dbName=settings.milvus_db,collectionName=collection)
-        check=await infrastructure.post(settings.milvus_uri+'/v2/vectordb/collections/has',headers=headers,json={'dbName':settings.milvus_db,'collectionName':collection})
-        if not check.json().get('data',{}).get('has'):
-            created=await infrastructure.post(settings.milvus_uri+'/v2/vectordb/collections/create',headers=headers,json=payload)
-            if created.json().get('code') not in (0,200):raise RuntimeError('Could not create isolated evaluation collection')
+    args.infrastructure_warnings=[]
+    try:
+        async with httpx.AsyncClient(timeout=15) as infrastructure:
+            headers={'Authorization':'Bearer '+settings.milvus_token} if settings.milvus_token else {}
+            payload=json.loads((ROOT/'config/milvus-collection.rest.json').read_text(encoding='utf-8-sig'))
+            payload.update(dbName=settings.milvus_db,collectionName=collection)
+            check=await infrastructure.post(settings.milvus_uri+'/v2/vectordb/collections/has',headers=headers,json={'dbName':settings.milvus_db,'collectionName':collection})
+            check.raise_for_status()
+            if not check.json().get('data',{}).get('has'):
+                created=await infrastructure.post(settings.milvus_uri+'/v2/vectordb/collections/create',headers=headers,json=payload)
+                if created.json().get('code') not in (0,200):raise RuntimeError('Could not create isolated evaluation collection')
+    except (httpx.HTTPError,ValueError,RuntimeError):
+        args.infrastructure_warnings.append('Milvus preflight unavailable. Discovery may use its live permission-scoped lexical fallback; vector retrieval is not verified by this run.')
+        print(json.dumps({'warning':args.infrastructure_warnings[-1]}),flush=True)
     args.source_hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['src/bdr_assistant/workflow.py','src/bdr_assistant/providers.py','evals/cases/live.json']}
     started=datetime.now(timezone.utc).isoformat();rows=[]
     with tempfile.TemporaryDirectory(prefix='bdr-live-eval-') as folder:

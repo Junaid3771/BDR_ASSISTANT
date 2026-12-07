@@ -7,7 +7,10 @@ frontend/node_modules/
 frontend/dist/
 src/*.egg-info/
 .pytest_cache/
+.deepeval/
 .cache/
+/eval_reports/
+/AI eval results/
 __pycache__/
 *.pyc
 *.log

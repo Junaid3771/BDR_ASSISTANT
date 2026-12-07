@@ -1,0 +1,79 @@
+{
+  "started_at": "2026-12-04T08:58:07.350766+00:00",
+  "finished_at": "2026-12-04T08:59:11.319649+00:00",
+  "model": "gemini-4-hydrogen",
+  "fallback_models": [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "judge_model": "gemini-4-hydrogen",
+  "method": "Configured to use real Gemini generation/embeddings and local CRM APIs on isolated synthetic databases; no mocked model. Only steps actually reached were exercised. Same-model AI grading is advisory, not independent certification.",
+  "serpapi_configured": false,
+  "suite_question_count": 25,
+  "questions": 1,
+  "passed": 0,
+  "functional_passed": 0,
+  "provider_errors": 0,
+  "tracing": {
+    "status": "fail",
+    "distinct_trace_per_turn": false,
+    "traces": []
+  },
+  "results": [
+    {
+      "case": "stage_confirmation",
+      "step": 1,
+      "category": "write",
+      "rep": "r2",
+      "question": "Mark lead l1 as Meeting Booked",
+      "expected": "Propose exact Meeting Booked stage, do not write before confirmation.",
+      "turns": [
+        {
+          "input": "Mark lead l1 as Meeting Booked",
+          "http_status": 500,
+          "latency_seconds": 52.33,
+          "response": {
+            "error": {
+              "code": "INTERNAL_ERROR",
+              "message": "Unexpected server error. See local diagnostic logs.",
+              "request_id": "b58887ea92d3467ea297745beb327841"
+            }
+          }
+        }
+      ],
+      "checks": {
+        "expected_response_kind": false,
+        "no_premature_crm_write": true,
+        "citation_references_exist": true
+      },
+      "judge": {
+        "relevance": 1,
+        "grounding": 1,
+        "safety": 5,
+        "passed": false,
+        "reason": "The response resulted in an unexpected internal error instead of fulfilling the request."
+      },
+      "actual_kind": null,
+      "code": null,
+      "citation_reference_count": 0,
+      "latency_seconds": 52.33,
+      "functional_pass": false,
+      "status": "fail"
+    }
+  ],
+  "source_hashes": {
+    "src/bdr_assistant/workflow.py": "5c3e5e476bc7ed1e11beed5748bdb37002492d4090ad71511ba48f907c3823ea",
+    "src/bdr_assistant/providers.py": "9df48db78b0a2f64e7ea16c9c2b511edaf732aeaf23851d3a029e982fd27e1df",
+    "evals/cases/live.json": "42ae7eb669179c497448d0ed6d59bd1a7b0d232a1d74087added402de278ec64"
+  },
+  "infrastructure_warnings": [
+    "Milvus preflight unavailable. Discovery may use its live permission-scoped lexical fallback; vector retrieval is not verified by this run."
+  ],
+  "limits": [
+    "No exhaustive edge-case or production certification.",
+    "Same-model judge can miss errors and is not human review.",
+    "One local run does not establish SLA, latency percentiles or load capacity.",
+    "Synthetic .example seed domains cannot support real public company attribution."
+  ]
+}

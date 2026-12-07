@@ -1,0 +1,39 @@
+{
+  "run": "20261206T111400Z-4b15f664",
+  "checks": {
+    "initial_crm_brief": true
+  },
+  "calls": [
+    {
+      "step": "New demo conversation",
+      "status": 200,
+      "kind": null,
+      "code": null,
+      "trace_id": null
+    },
+    {
+      "step": "Northwind CRM brief",
+      "status": 200,
+      "kind": "target_confirmation",
+      "code": null,
+      "trace_id": "09cf1c15d6df06eb64a74f48f2de2990"
+    },
+    {
+      "step": "Northwind CRM brief target selection",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "4e5bac5c367dafd7170a89118514d437"
+    }
+  ],
+  "status": "failed",
+  "failure": "ReadError",
+  "restoration": {
+    "stage_restored": false,
+    "notes_removed": 0,
+    "tasks_removed": 0,
+    "proposals_cancelled": 0,
+    "baseline_matches": true,
+    "original_related_rows_match": true
+  }
+}

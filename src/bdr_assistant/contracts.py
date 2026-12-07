@@ -29,9 +29,24 @@ class Confirmation(TurnRequest):
     proposal_id: str
     confirm: bool
 
+class Prospect(Strict):
+    company: str | None = Field(default=None,max_length=160)
+    domain: str | None = Field(default=None,max_length=253)
+    contact: str | None = Field(default=None,max_length=160)
+    role: str | None = Field(default=None,max_length=120)
+
+PublicTopic = Literal['news','profile','leadership','operations','technology','financial','expansion','layoffs']
+
+class PublicSearchPlan(Strict):
+    topic: PublicTopic | Literal['none']
+
+class PublicSearchRefinement(Strict):
+    approach: Literal['default','official','broader','stop']
+
 class Search(Strict):
     queries: list[str] = Field(min_length=1, max_length=4)
     mode: Literal['live','demo'] = 'live'
+    prospect: Prospect | None = None
 
 class Stage(Strict):
     stage: str
@@ -44,14 +59,33 @@ class Task(Strict):
     due_at: str
     description: str = Field(min_length=1, max_length=2000)
 
+class StageEdit(Stage):
+    action: Literal['stage']
+
+class NoteEdit(Note):
+    action: Literal['note']
+
+class TaskEdit(Strict):
+    action: Literal['task']
+    due_at: str = Field(max_length=40)
+    description: str = Field(min_length=1, max_length=2000)
+
+ChangeEdit = Annotated[StageEdit | NoteEdit | TaskEdit, Field(discriminator='action')]
+
+class ProposalRevision(TurnRequest):
+    proposal_id: str
+    changes: list[ChangeEdit] = Field(min_length=1, max_length=3)
+
 Workflow = Literal['research_brief','outreach','qualification','crm_update','compliance']
 
 class Route(Strict):
-    kind: Literal['smalltalk','conversation','task','clarification','refusal']
+    kind: Literal['smalltalk','conversation','task','clarification','refusal','out_of_scope','scope_clarification']
     workflow: Workflow
     reuse_target: bool
     reply: str
     rewrites: list[str] = Field(min_length=3, max_length=3)
+    prospect: Prospect | None = None
+    public_topic: PublicTopic = 'news'
 
 class Matched(Strict):
     kind: Literal['matched']
@@ -69,6 +103,18 @@ class Claim(Strict):
     text: str
     sources: list[str] = Field(min_length=1)
 
+class PainFinding(Strict):
+    source: str = Field(min_length=1, max_length=120)
+    quote: str = Field(min_length=8, max_length=4000)
+
+class PainAssessment(Strict):
+    status: Literal['confirmed', 'unconfirmed', 'conflicting', 'insufficient']
+    findings: list[PainFinding] = Field(max_length=2)
+
+class PublicContact(Strict):
+    name: str | None = Field(default=None,max_length=160)
+    sources: list[str] = Field(default_factory=list,max_length=5)
+
 class Answer(Strict):
     title: str
     claims: list[Claim]
@@ -82,6 +128,10 @@ class Draft(Strict):
     # Exact approved claim IDs, not free-form unsupported sales claims.
     claim_ids: list[Literal['handling','integrations','pilot']] = Field(max_length=3)
     closing_question: str = Field(max_length=500)
+
+class CRMDraft(Draft):
+    recap: str = Field(default='', max_length=600)
+    activity_refs: list[str] = Field(default_factory=list, max_length=5)
 
 class UpdateIntent(Strict):
     stage: str | None

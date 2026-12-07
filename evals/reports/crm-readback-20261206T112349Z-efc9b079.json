@@ -1,0 +1,163 @@
+{
+  "run": "20261206T112349Z-efc9b079",
+  "checks": {
+    "initial_crm_brief": true,
+    "initial_icp_pain_unknown": true,
+    "outreach_draft": true,
+    "stage_gated": true,
+    "stage_committed": true,
+    "note_gated": true,
+    "note_committed": true,
+    "task_gated": true,
+    "task_committed": true,
+    "same_conversation_readback": true,
+    "fresh_conversation_readback": true,
+    "follow_up_question_grounded": true,
+    "fictional_note_does_not_establish_actual_pain": true,
+    "restored_icp_pain_unknown": true
+  },
+  "calls": [
+    {
+      "step": "New demo conversation",
+      "status": 200,
+      "kind": null,
+      "code": null,
+      "trace_id": null
+    },
+    {
+      "step": "Northwind CRM brief",
+      "status": 200,
+      "kind": "target_confirmation",
+      "code": null,
+      "trace_id": "6d0b59a714ddfdf7005c135bd694bc08"
+    },
+    {
+      "step": "Northwind CRM brief target selection",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "cf293d69c817dc5f49fad555dd52ab52"
+    },
+    {
+      "step": "initial_icp_pain_unknown",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "21dc8b116fe62be7df94ebe397dfa367"
+    },
+    {
+      "step": "Northwind outreach draft",
+      "status": 200,
+      "kind": "draft",
+      "code": null,
+      "trace_id": "d71dde406d4703f1d0c0eac903138649"
+    },
+    {
+      "step": "Propose stage",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "925138a3421912d04cf978044b69d4cb"
+    },
+    {
+      "step": "Confirm stage",
+      "status": 200,
+      "kind": "write_result",
+      "code": null,
+      "trace_id": "950eb7fece927baa9f50214de1d736f2"
+    },
+    {
+      "step": "Propose note",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "097bc26c9c753028bf94c95195655799"
+    },
+    {
+      "step": "Confirm note",
+      "status": 200,
+      "kind": "write_result",
+      "code": null,
+      "trace_id": "41ad8cbab07f5d495f7db4d33671c898"
+    },
+    {
+      "step": "Propose task",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "601cf8c6338e83fc63b583bf96498f3f"
+    },
+    {
+      "step": "Confirm task",
+      "status": 200,
+      "kind": "write_result",
+      "code": null,
+      "trace_id": "7a1226e580ab90a63c45e484d8d2277f"
+    },
+    {
+      "step": "same_conversation_readback",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "f59a43266013eb8de747a74ee108f6be"
+    },
+    {
+      "step": "New demo conversation",
+      "status": 200,
+      "kind": null,
+      "code": null,
+      "trace_id": null
+    },
+    {
+      "step": "fresh_conversation_readback",
+      "status": 200,
+      "kind": "target_confirmation",
+      "code": null,
+      "trace_id": "ff342a9ec64d55892500e6f867316ec0"
+    },
+    {
+      "step": "fresh_conversation_readback target selection",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "2c076e87a446a8a6631de9c4ee9b27f5"
+    },
+    {
+      "step": "Northwind ICP after fictional discussion note",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "d1cf5fef19b11f5c35b5cfcbe4f74a66"
+    },
+    {
+      "step": "New demo conversation",
+      "status": 200,
+      "kind": null,
+      "code": null,
+      "trace_id": null
+    },
+    {
+      "step": "restored_icp_pain_unknown",
+      "status": 200,
+      "kind": "target_confirmation",
+      "code": null,
+      "trace_id": "c5d83a7c48f67717528f98b263fb780a"
+    },
+    {
+      "step": "restored_icp_pain_unknown target selection",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "dec3e9a0d3c4f200938936065562972c"
+    }
+  ],
+  "status": "pass",
+  "restoration": {
+    "stage_restored": true,
+    "notes_removed": 1,
+    "tasks_removed": 1,
+    "proposals_cancelled": 0,
+    "baseline_matches": true,
+    "original_related_rows_match": true
+  }
+}

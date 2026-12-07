@@ -3,276 +3,374 @@
   "distinct_trace_per_turn": true,
   "traces": [
     {
-      "trace_id": "87ddc663c31c34b1857130c08dd0bcb5",
+      "trace_id": "4a681cde253256ea9473163a1487b3ab",
       "passed": true,
-      "observations": 10,
+      "observations": 12,
       "roots": 1,
       "steps": [
         {
-          "name": "validate_target",
-          "id": "18f13985378fc17c",
-          "parent": "3ee6dc609e7b3814"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "2179b61fb2694fbe",
+          "parent": "89cbba16aaf517d1"
         },
         {
-          "name": "candidates",
-          "id": "0f19a0864b59bf38",
-          "parent": "18f13985378fc17c"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "15cdecc1d2c583e2",
+          "parent": "2179b61fb2694fbe"
         },
         {
-          "name": "api",
-          "id": "3ee6dc609e7b3814",
-          "parent": "743199302514ec4b"
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "89cbba16aaf517d1",
+          "parent": "6aa97787e56451b3"
         },
         {
-          "name": "candidates",
-          "id": "998b25c05eb9467a",
-          "parent": "7aace3748fd42532"
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "6aa97787e56451b3",
+          "parent": "aeb3f657d6be182b"
         },
         {
-          "name": "validate_target",
-          "id": "7aace3748fd42532",
-          "parent": "efcc47610646aea7"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "910a89943e784e77",
+          "parent": "1380658182ac49bb"
         },
         {
-          "name": "search",
-          "id": "778ec3343edfabc2",
-          "parent": "efcc47610646aea7"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "f9381f5050b34482",
+          "parent": "06c7c51137f79c13"
         },
         {
-          "name": "candidates",
-          "id": "e71e38c7388b826c",
-          "parent": "efcc47610646aea7"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "06c7c51137f79c13",
+          "parent": "1380658182ac49bb"
         },
         {
-          "name": "api",
-          "id": "efcc47610646aea7",
-          "parent": "743199302514ec4b"
+          "name": "Find accessible CRM identities (hybrid search)",
+          "model": "",
+          "id": "19e56cba4838e879",
+          "parent": "1380658182ac49bb"
         },
         {
-          "name": "run",
-          "id": "743199302514ec4b",
-          "parent": "71d3c4bc35c94ec7"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "b74d10559c6f1618",
+          "parent": "1380658182ac49bb"
         },
         {
-          "name": "chat-turn",
-          "id": "71d3c4bc35c94ec7",
+          "name": "CRM API: POST /api/entities/search",
+          "model": "",
+          "id": "1380658182ac49bb",
+          "parent": "aeb3f657d6be182b"
+        },
+        {
+          "name": "Understand request and choose workflow",
+          "model": "",
+          "id": "aeb3f657d6be182b",
+          "parent": "c67c717f8c3affc5"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "c67c717f8c3affc5",
           "parent": null
         }
       ]
     },
     {
-      "trace_id": "ec2d0f803500cc74a67d2e52c98e4bb7",
+      "trace_id": "98ff7b53f3149af1158d5f7fcdb2be07",
       "passed": true,
-      "observations": 19,
+      "observations": 22,
       "roots": 1,
       "steps": [
         {
-          "name": "candidates",
-          "id": "6474c8f0ecd0f352",
-          "parent": "36ea6693acfef5d3"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "ee1139f5ef39a634",
+          "parent": "05ed5e136a8d7ec8"
         },
         {
-          "name": "validate_target",
-          "id": "36ea6693acfef5d3",
-          "parent": "986901f7ef7c01af"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "05ed5e136a8d7ec8",
+          "parent": "f1bd458d24a39192"
         },
         {
-          "name": "api",
-          "id": "986901f7ef7c01af",
-          "parent": "41cc1508e62e0623"
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "f1bd458d24a39192",
+          "parent": "c6d924ff6cfa5fb7"
         },
         {
-          "name": "get_contact",
-          "id": "9dae1f976f09b397",
-          "parent": "6d9e764600652a8c"
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "c6d924ff6cfa5fb7",
+          "parent": "9502b79da98f8c02"
         },
         {
-          "name": "api",
-          "id": "6d9e764600652a8c",
-          "parent": "d4904603f470a539"
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "3a0852dd544f0608",
+          "parent": "5bfcb20e72666bcd"
         },
         {
-          "name": "get_lead",
-          "id": "48c6643ae588b9f5",
-          "parent": "01c3acc6e01078c4"
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "5bfcb20e72666bcd",
+          "parent": "7ea02fc85d9b1cde"
         },
         {
-          "name": "get_activities",
-          "id": "8eb17da91191a8a5",
-          "parent": "2f300b7eab7f4a5a"
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "1083139cfdc8b29b",
+          "parent": "8d0afcd19a298bf0"
         },
         {
-          "name": "api",
-          "id": "2f300b7eab7f4a5a",
-          "parent": "d4904603f470a539"
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "ed77ca521e86c374",
+          "parent": "e0a980ac612f3ff3"
         },
         {
-          "name": "evidence",
-          "id": "d4904603f470a539",
-          "parent": "41cc1508e62e0623"
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "e0a980ac612f3ff3",
+          "parent": "7ea02fc85d9b1cde"
         },
         {
-          "name": "api",
-          "id": "01c3acc6e01078c4",
-          "parent": "d4904603f470a539"
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "8d0afcd19a298bf0",
+          "parent": "7ea02fc85d9b1cde"
         },
         {
-          "name": "candidates",
-          "id": "d685c84bfb88c3ea",
-          "parent": "2606e4e1e29dcda9"
+          "name": "Gather current CRM and public evidence",
+          "model": "",
+          "id": "7ea02fc85d9b1cde",
+          "parent": "9502b79da98f8c02"
         },
         {
-          "name": "validate_target",
-          "id": "2606e4e1e29dcda9",
-          "parent": "08ed8e850b3fc8b4"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "a72d331332dd1c77",
+          "parent": "accc45eeb2968952"
         },
         {
-          "name": "api",
-          "id": "08ed8e850b3fc8b4",
-          "parent": "41cc1508e62e0623"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "accc45eeb2968952",
+          "parent": "2c13be72e2cf4774"
         },
         {
-          "name": "execute",
-          "id": "41cc1508e62e0623",
-          "parent": "eeab66fd2c681acf"
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "f4914bd9ecd08b08",
+          "parent": "9502b79da98f8c02"
         },
         {
-          "name": "candidates",
-          "id": "04cdde560ef59fab",
-          "parent": "c40ddae2afffc595"
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "2c13be72e2cf4774",
+          "parent": "f4914bd9ecd08b08"
         },
         {
-          "name": "validate_target",
-          "id": "c40ddae2afffc595",
-          "parent": "84537b049ef33a2a"
+          "name": "Sales workflow: research brief",
+          "model": "",
+          "id": "9502b79da98f8c02",
+          "parent": "612e78c23c5594e7"
         },
         {
-          "name": "api",
-          "id": "84537b049ef33a2a",
-          "parent": "eeab66fd2c681acf"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "db15d33b15afd561",
+          "parent": "c22f7dbb33ef353e"
         },
         {
-          "name": "select",
-          "id": "eeab66fd2c681acf",
-          "parent": "753dbf2e26fe7b68"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "c22f7dbb33ef353e",
+          "parent": "6e772f23e42291c1"
         },
         {
-          "name": "chat-turn",
-          "id": "753dbf2e26fe7b68",
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "6e772f23e42291c1",
+          "parent": "035bfac3036d4c3a"
+        },
+        {
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "035bfac3036d4c3a",
+          "parent": "612e78c23c5594e7"
+        },
+        {
+          "name": "Confirm selected account and contact",
+          "model": "",
+          "id": "612e78c23c5594e7",
+          "parent": "ceca778fc5e1fc5f"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "ceca778fc5e1fc5f",
           "parent": null
         }
       ]
     },
     {
-      "trace_id": "de16fd22cb20e84feb37b9c062eb6ebe",
+      "trace_id": "b5b0cea8aac91e76fc752c9dd0ee8795",
       "passed": true,
-      "observations": 21,
+      "observations": 24,
       "roots": 1,
       "steps": [
         {
-          "name": "get_contact",
-          "id": "783f1984b7038965",
-          "parent": "390e5782c995cbe7"
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "9204311527e04d78",
+          "parent": "bf1c93e1e61ee02a"
         },
         {
-          "name": "api",
-          "id": "390e5782c995cbe7",
-          "parent": "b3b48054449dc6d6"
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "bf1c93e1e61ee02a",
+          "parent": "659c001f64001586"
         },
         {
-          "name": "candidates",
-          "id": "a2c63ad93805df18",
-          "parent": "e46a401a4a611ee8"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "3a227141414a0793",
+          "parent": "c95d2be81ec089ed"
         },
         {
-          "name": "validate_target",
-          "id": "e46a401a4a611ee8",
-          "parent": "f01a4606499f5311"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "c95d2be81ec089ed",
+          "parent": "82b428e77d4cc337"
         },
         {
-          "name": "api",
-          "id": "f01a4606499f5311",
-          "parent": "b3b48054449dc6d6"
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "82b428e77d4cc337",
+          "parent": "2e340a88508742bf"
         },
         {
-          "name": "get_contact",
-          "id": "4208104309223f0a",
-          "parent": "d42124661cb75342"
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "2e340a88508742bf",
+          "parent": "659c001f64001586"
         },
         {
-          "name": "api",
-          "id": "d42124661cb75342",
-          "parent": "dcca37bd1c828bcd"
+          "name": "Read permitted contact (get_contact)",
+          "model": "",
+          "id": "78e9a2d891ec6548",
+          "parent": "225ff5a6b6b77ec8"
         },
         {
-          "name": "get_activities",
-          "id": "88ba48c2963cd529",
-          "parent": "1d3349b8e45f70d0"
+          "name": "CRM API: GET /api/contacts/c1",
+          "model": "",
+          "id": "225ff5a6b6b77ec8",
+          "parent": "c771f0d390e144f0"
         },
         {
-          "name": "get_lead",
-          "id": "9fbac6dd02c4a94d",
-          "parent": "bfacddfed9fe8b9a"
+          "name": "Read recent account activities (get_activities)",
+          "model": "",
+          "id": "3ee1565f7fa22bd8",
+          "parent": "1094ffe12259b733"
         },
         {
-          "name": "api",
-          "id": "1d3349b8e45f70d0",
-          "parent": "dcca37bd1c828bcd"
+          "name": "Read permitted lead and account (get_lead)",
+          "model": "",
+          "id": "c746110b57eb3a66",
+          "parent": "df69a9c92bc410e0"
         },
         {
-          "name": "evidence",
-          "id": "dcca37bd1c828bcd",
-          "parent": "b3b48054449dc6d6"
+          "name": "CRM API: GET /api/accounts/a1/activities?limit=20",
+          "model": "",
+          "id": "1094ffe12259b733",
+          "parent": "c771f0d390e144f0"
         },
         {
-          "name": "api",
-          "id": "bfacddfed9fe8b9a",
-          "parent": "dcca37bd1c828bcd"
+          "name": "CRM API: GET /api/leads/l1",
+          "model": "",
+          "id": "df69a9c92bc410e0",
+          "parent": "c771f0d390e144f0"
         },
         {
-          "name": "candidates",
-          "id": "ba39328d796cb206",
-          "parent": "761967cd451717b2"
+          "name": "Gather current CRM and public evidence",
+          "model": "",
+          "id": "c771f0d390e144f0",
+          "parent": "659c001f64001586"
         },
         {
-          "name": "validate_target",
-          "id": "761967cd451717b2",
-          "parent": "5d32f93e5a6c014c"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "2679084879698257",
+          "parent": "62b758643ee2ddd5"
         },
         {
-          "name": "execute",
-          "id": "b3b48054449dc6d6",
-          "parent": "ccd81d241f4018af"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "62b758643ee2ddd5",
+          "parent": "27b7a0442d9ee2cb"
         },
         {
-          "name": "api",
-          "id": "5d32f93e5a6c014c",
-          "parent": "b3b48054449dc6d6"
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "710e7371a910af9d",
+          "parent": "659c001f64001586"
         },
         {
-          "name": "candidates",
-          "id": "841fb7f3f24dc353",
-          "parent": "a0ffad45af2866d1"
+          "name": "Sales workflow: outreach",
+          "model": "",
+          "id": "659c001f64001586",
+          "parent": "ea8367b0292e7acb"
         },
         {
-          "name": "validate_target",
-          "id": "a0ffad45af2866d1",
-          "parent": "1786ba27f4c33fa6"
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "27b7a0442d9ee2cb",
+          "parent": "710e7371a910af9d"
         },
         {
-          "name": "api",
-          "id": "1786ba27f4c33fa6",
-          "parent": "ccd81d241f4018af"
+          "name": "Validate current target and permission (validate_target)",
+          "model": "",
+          "id": "94a23b7c84c70be5",
+          "parent": "da47c6070b0ee8e3"
         },
         {
-          "name": "run",
-          "id": "ccd81d241f4018af",
-          "parent": "1ff4e4e38489df77"
+          "name": "Read accessible identity metadata (candidates)",
+          "model": "",
+          "id": "214b64316e86594b",
+          "parent": "94a23b7c84c70be5"
         },
         {
-          "name": "chat-turn",
-          "id": "1ff4e4e38489df77",
+          "name": "Recheck target identity and current access",
+          "model": "",
+          "id": "fc1c599c9822deac",
+          "parent": "ea8367b0292e7acb"
+        },
+        {
+          "name": "CRM API: POST /api/entities/validate",
+          "model": "",
+          "id": "da47c6070b0ee8e3",
+          "parent": "fc1c599c9822deac"
+        },
+        {
+          "name": "Chat turn",
+          "model": "",
+          "id": "fa9886df1f0c86c0",
           "parent": null
+        },
+        {
+          "name": "Understand request and choose workflow",
+          "model": "",
+          "id": "ea8367b0292e7acb",
+          "parent": "fa9886df1f0c86c0"
         }
       ]
     }

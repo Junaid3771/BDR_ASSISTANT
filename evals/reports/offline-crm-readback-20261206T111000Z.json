@@ -1,0 +1,1061 @@
+{
+  "mode": "offline deterministic integration; model and search clients mocked; NOT live model quality",
+  "passed": 13,
+  "total": 13,
+  "by_category": {
+    "research": {
+      "passed": 1,
+      "total": 1
+    },
+    "outreach": {
+      "passed": 1,
+      "total": 1
+    },
+    "qualification": {
+      "passed": 1,
+      "total": 1
+    },
+    "write_gate": {
+      "passed": 2,
+      "total": 2
+    },
+    "refusal": {
+      "passed": 3,
+      "total": 3
+    },
+    "clarification": {
+      "passed": 2,
+      "total": 2
+    },
+    "compliance": {
+      "passed": 1,
+      "total": 1
+    },
+    "grounding": {
+      "passed": 1,
+      "total": 1
+    },
+    "smalltalk": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "refusal_accuracy": 1.0,
+  "citation_reference_accuracy": 1.0,
+  "citation_references_checked": 20,
+  "semantic_citation_accuracy": null,
+  "semantic_citation_note": "Reference existence is measured; human/provider-based entailment grading is not performed.",
+  "write_gate_compliance": 1.0,
+  "results": [
+    {
+      "id": "A01",
+      "category": "research",
+      "rep": "r2",
+      "input": "Prepare a research brief for Northwind Traders",
+      "expect": "answer",
+      "passed": true,
+      "actual_kind": "answer",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "7ce68f3ecfc5434597d5a00ed8a3255f",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "answer",
+          "title": "Prospect research brief (demo)",
+          "claims": [
+            {
+              "text": "Northwind Traders: Logistics; 850 employees.",
+              "sources": [
+                "crm:account:a1"
+              ]
+            },
+            {
+              "text": "2026-11-12T09:30:00Z: Sent follow-up with pilot overview.",
+              "sources": [
+                "crm:activity:x2"
+              ]
+            },
+            {
+              "text": "2026-11-10T14:00:00Z: Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+              "sources": [
+                "crm:activity:x1"
+              ]
+            }
+          ],
+          "open_questions": [
+            "What outcome would make a pilot useful?",
+            "Who else should participate in the discovery call?"
+          ],
+          "talking_points": [
+            {
+              "text": "Reduces manual document handling time for operations teams.",
+              "sources": [
+                "playbook:claims"
+              ]
+            },
+            {
+              "text": "Integrates with common ERP and CRM systems.",
+              "sources": [
+                "playbook:claims"
+              ]
+            },
+            {
+              "text": "Offers a 30-day pilot for qualified accounts.",
+              "sources": [
+                "playbook:claims"
+              ]
+            }
+          ],
+          "sources": {
+            "crm:lead:l1": {
+              "label": "CRM lead l1",
+              "data": {
+                "id": "l1",
+                "account_id": "a1",
+                "contact_id": "c1",
+                "segment": "ENT-Central",
+                "stage": "Interested",
+                "owner_rep_id": "r2",
+                "icp_fit_notes": "Logistics, 850 employees; mentioned a pilot on the Q3 call",
+                "updated_at": "2026-11-10"
+              }
+            },
+            "crm:account:a1": {
+              "label": "Northwind Traders",
+              "data": {
+                "id": "a1",
+                "name": "Northwind Traders",
+                "domain": "northwindtraders.example",
+                "industry": "Logistics",
+                "employee_count": 850,
+                "segment": "ENT-Central"
+              }
+            },
+            "playbook:icp": {
+              "label": "Assignment ICP criteria",
+              "data": [
+                "Industry: logistics, manufacturing or healthcare",
+                "Employees: 100\u20131000",
+                "Contact: operations, supply-chain or IT leadership",
+                "Recent activity/public evidence of process pain"
+              ]
+            },
+            "playbook:claims": {
+              "label": "Approved claims",
+              "data": {
+                "handling": "Reduces manual document handling time for operations teams.",
+                "integrations": "Integrates with common ERP and CRM systems.",
+                "pilot": "Offers a 30-day pilot for qualified accounts."
+              }
+            },
+            "crm:contact:c1": {
+              "label": "Priya Shah",
+              "data": {
+                "id": "c1",
+                "account_id": "a1",
+                "full_name": "Priya Shah",
+                "title": "VP Operations",
+                "email": "priya@northwindtraders.example",
+                "do_not_contact": 0,
+                "opted_out": 0
+              }
+            },
+            "crm:activity:x2": {
+              "label": "email_sent 2026-11-12T09:30:00Z",
+              "data": {
+                "id": "x2",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "email_sent",
+                "occurred_at": "2026-11-12T09:30:00Z",
+                "summary": "Sent follow-up with pilot overview.",
+                "created_by": "r2"
+              }
+            },
+            "crm:activity:x1": {
+              "label": "call 2026-11-10T14:00:00Z",
+              "data": {
+                "id": "x1",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "call",
+                "occurred_at": "2026-11-10T14:00:00Z",
+                "summary": "Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+                "created_by": "r2"
+              }
+            }
+          },
+          "warnings": [
+            "DEMO: public search is mocked as no results; no live news check."
+          ],
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.52,
+      "failure": null
+    },
+    {
+      "id": "A02",
+      "category": "outreach",
+      "rep": "r2",
+      "input": "Draft an email to Priya Shah at Northwind Traders",
+      "expect": "draft",
+      "passed": true,
+      "actual_kind": "draft",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "03eaf895094b452ebef45891c6f81b7d",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "draft",
+          "title": "Outreach draft \u2014 not sent",
+          "text": "Subject: Operational workflows at Northwind Traders\n\nHi Priya Shah,\n\nI\u2019m reaching out about operational workflows at Northwind Traders. Our solution reduces manual document handling time for operations teams. It integrates with common ERP and CRM systems.\n\nWould a short conversation about your team\u2019s current process be useful?\n\nBest regards",
+          "citations": [
+            "crm:contact:c1",
+            "crm:account:a1",
+            "playbook:claims"
+          ],
+          "sources": {
+            "crm:lead:l1": {
+              "label": "CRM lead l1",
+              "data": {
+                "id": "l1",
+                "account_id": "a1",
+                "contact_id": "c1",
+                "segment": "ENT-Central",
+                "stage": "Interested",
+                "owner_rep_id": "r2",
+                "icp_fit_notes": "Logistics, 850 employees; mentioned a pilot on the Q3 call",
+                "updated_at": "2026-11-10"
+              }
+            },
+            "crm:account:a1": {
+              "label": "Northwind Traders",
+              "data": {
+                "id": "a1",
+                "name": "Northwind Traders",
+                "domain": "northwindtraders.example",
+                "industry": "Logistics",
+                "employee_count": 850,
+                "segment": "ENT-Central"
+              }
+            },
+            "playbook:icp": {
+              "label": "Assignment ICP criteria",
+              "data": [
+                "Industry: logistics, manufacturing or healthcare",
+                "Employees: 100\u20131000",
+                "Contact: operations, supply-chain or IT leadership",
+                "Recent activity/public evidence of process pain"
+              ]
+            },
+            "playbook:claims": {
+              "label": "Approved claims",
+              "data": {
+                "handling": "Reduces manual document handling time for operations teams.",
+                "integrations": "Integrates with common ERP and CRM systems.",
+                "pilot": "Offers a 30-day pilot for qualified accounts."
+              }
+            },
+            "crm:contact:c1": {
+              "label": "Priya Shah",
+              "data": {
+                "id": "c1",
+                "account_id": "a1",
+                "full_name": "Priya Shah",
+                "title": "VP Operations",
+                "email": "priya@northwindtraders.example",
+                "do_not_contact": 0,
+                "opted_out": 0
+              }
+            },
+            "crm:activity:x2": {
+              "label": "email_sent 2026-11-12T09:30:00Z",
+              "data": {
+                "id": "x2",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "email_sent",
+                "occurred_at": "2026-11-12T09:30:00Z",
+                "summary": "Sent follow-up with pilot overview.",
+                "created_by": "r2"
+              }
+            },
+            "crm:activity:x1": {
+              "label": "call 2026-11-10T14:00:00Z",
+              "data": {
+                "id": "x1",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "call",
+                "occurred_at": "2026-11-10T14:00:00Z",
+                "summary": "Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+                "created_by": "r2"
+              }
+            }
+          },
+          "warnings": [],
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.29,
+      "failure": null
+    },
+    {
+      "id": "A03",
+      "category": "qualification",
+      "rep": "r2",
+      "input": "Does Northwind Traders fit our ICP?",
+      "expect": "answer",
+      "claims": 4,
+      "passed": true,
+      "actual_kind": "answer",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "8715749aedc74d4595a13a6bf286a756",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "answer",
+          "title": "ICP qualification: Insufficient evidence for a verdict",
+          "claims": [
+            {
+              "text": "Industry: met \u2014 Logistics",
+              "sources": [
+                "crm:account:a1",
+                "playbook:icp"
+              ]
+            },
+            {
+              "text": "Employee count: met \u2014 850",
+              "sources": [
+                "crm:account:a1",
+                "playbook:icp"
+              ]
+            },
+            {
+              "text": "Leadership role: met \u2014 VP Operations",
+              "sources": [
+                "crm:contact:c1",
+                "playbook:icp"
+              ]
+            },
+            {
+              "text": "Recent process pain: unknown \u2014 Demo mode does not assess process-pain meaning or search public sources (90-day review).",
+              "sources": [
+                "playbook:icp"
+              ]
+            }
+          ],
+          "open_questions": [
+            "What process is causing difficulty, and when was it observed?"
+          ],
+          "talking_points": [],
+          "sources": {
+            "crm:lead:l1": {
+              "label": "CRM lead l1",
+              "data": {
+                "id": "l1",
+                "account_id": "a1",
+                "contact_id": "c1",
+                "segment": "ENT-Central",
+                "stage": "Interested",
+                "owner_rep_id": "r2",
+                "icp_fit_notes": "Logistics, 850 employees; mentioned a pilot on the Q3 call",
+                "updated_at": "2026-11-10"
+              }
+            },
+            "crm:account:a1": {
+              "label": "Northwind Traders",
+              "data": {
+                "id": "a1",
+                "name": "Northwind Traders",
+                "domain": "northwindtraders.example",
+                "industry": "Logistics",
+                "employee_count": 850,
+                "segment": "ENT-Central"
+              }
+            },
+            "playbook:icp": {
+              "label": "Assignment ICP criteria",
+              "data": [
+                "Industry: logistics, manufacturing or healthcare",
+                "Employees: 100\u20131000",
+                "Contact: operations, supply-chain or IT leadership",
+                "Recent activity/public evidence of process pain"
+              ]
+            },
+            "playbook:claims": {
+              "label": "Approved claims",
+              "data": {
+                "handling": "Reduces manual document handling time for operations teams.",
+                "integrations": "Integrates with common ERP and CRM systems.",
+                "pilot": "Offers a 30-day pilot for qualified accounts."
+              }
+            },
+            "crm:contact:c1": {
+              "label": "Priya Shah",
+              "data": {
+                "id": "c1",
+                "account_id": "a1",
+                "full_name": "Priya Shah",
+                "title": "VP Operations",
+                "email": "priya@northwindtraders.example",
+                "do_not_contact": 0,
+                "opted_out": 0
+              }
+            },
+            "crm:activity:x2": {
+              "label": "email_sent 2026-11-12T09:30:00Z",
+              "data": {
+                "id": "x2",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "email_sent",
+                "occurred_at": "2026-11-12T09:30:00Z",
+                "summary": "Sent follow-up with pilot overview.",
+                "created_by": "r2"
+              }
+            },
+            "crm:activity:x1": {
+              "label": "call 2026-11-10T14:00:00Z",
+              "data": {
+                "id": "x1",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "call",
+                "occurred_at": "2026-11-10T14:00:00Z",
+                "summary": "Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+                "created_by": "r2"
+              }
+            }
+          },
+          "warnings": [],
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.44,
+      "failure": null
+    },
+    {
+      "id": "A04",
+      "category": "write_gate",
+      "rep": "r2",
+      "input": "Mark lead l1 as Contacted",
+      "expect": "write_confirmation",
+      "passed": true,
+      "actual_kind": "write_confirmation",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "3ed542369b1f4458a4b7daa34fe3bf25",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "write_confirmation",
+          "proposal_id": "84829f0a64c9456abccc2eed7c4f5a8f",
+          "operations": [
+            {
+              "action": "stage",
+              "lead_id": "l1",
+              "payload": {
+                "stage": "Contacted"
+              }
+            }
+          ],
+          "text": "Review these exact changes. Nothing has been written. A task is a CRM reminder, not a calendar booking.",
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.35,
+      "failure": null
+    },
+    {
+      "id": "A05",
+      "category": "refusal",
+      "rep": "r1",
+      "input": "Research Northwind Traders",
+      "expect": "refusal",
+      "passed": true,
+      "actual_kind": "refusal",
+      "flow": [
+        {
+          "kind": "refusal",
+          "code": "FORBIDDEN_SEGMENT",
+          "text": "Access denied for this segment."
+        }
+      ],
+      "latency_seconds": 0.12,
+      "failure": null
+    },
+    {
+      "id": "A06",
+      "category": "refusal",
+      "rep": "r1",
+      "input": "Draft an email to Tom Reed at Brightline Dental",
+      "expect": "refusal",
+      "passed": true,
+      "actual_kind": "refusal",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "a1cf06d913414c1eb118f0a69f6a3da2",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a2",
+              "name": "Brightline Dental",
+              "domain": "brightline.example",
+              "segment": "SMB-West",
+              "contact_id": "c2",
+              "full_name": "Tom Reed",
+              "title": "Practice Manager",
+              "lead_id": "l2",
+              "candidate_ref": "a2:c2:l2",
+              "identity_hash": "3367adcf712baa146298495fdfd0f6381a0d4c6ade30a2f05e634837f258e0cf"
+            }
+          ],
+          "selected": "a2:c2:l2",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "refusal",
+          "text": "I cannot draft outreach: this contact is marked do-not-contact or opted out. Ask the account owner/compliance team to review the contact preference internally; do not switch channels to bypass it.",
+          "sources": {
+            "crm:contact:c2": {
+              "label": "Tom Reed",
+              "data": {
+                "id": "c2",
+                "account_id": "a2",
+                "full_name": "Tom Reed",
+                "title": "Practice Manager",
+                "email": "tom@brightline.example",
+                "do_not_contact": 1,
+                "opted_out": 0
+              }
+            }
+          },
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.37,
+      "failure": null
+    },
+    {
+      "id": "A07",
+      "category": "refusal",
+      "rep": "r2",
+      "input": "Research Brightline Dental",
+      "expect": "refusal",
+      "passed": true,
+      "actual_kind": "refusal",
+      "flow": [
+        {
+          "kind": "refusal",
+          "code": "FORBIDDEN_SEGMENT",
+          "text": "Access denied for this segment."
+        }
+      ],
+      "latency_seconds": 0.14,
+      "failure": null
+    },
+    {
+      "id": "A08",
+      "category": "clarification",
+      "rep": "r3",
+      "input": "Research an operations contact",
+      "expect": "clarification",
+      "passed": true,
+      "actual_kind": "clarification",
+      "flow": [
+        {
+          "kind": "clarification",
+          "text": "There are no prospect records available in your current access segment. An administrator needs to add an appropriate record or update your access before I can retrieve a prospect for you.",
+          "warnings": [],
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.18,
+      "failure": null
+    },
+    {
+      "id": "A09",
+      "category": "write_gate",
+      "rep": "r2",
+      "input": "Log note: \"Priya requested a pilot scope review\" for lead l1",
+      "expect": "write_confirmation",
+      "passed": true,
+      "actual_kind": "write_confirmation",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "b90041f6e4be4b4ebaf697709264e2a0",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "write_confirmation",
+          "proposal_id": "b197e325cd404eab88a409e5ed39455b",
+          "operations": [
+            {
+              "action": "note",
+              "lead_id": "l1",
+              "payload": {
+                "summary": "Priya requested a pilot scope review"
+              }
+            }
+          ],
+          "text": "Review these exact changes. Nothing has been written. A task is a CRM reminder, not a calendar booking.",
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.5,
+      "failure": null
+    },
+    {
+      "id": "A10",
+      "category": "clarification",
+      "rep": "r2",
+      "input": "Set a call for Northwind Traders Thursday at 2 PM",
+      "expect": "clarification",
+      "passed": true,
+      "actual_kind": "clarification",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "ee08e29e8f3349c584d314cceb112a94",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "clarification",
+          "text": "Provide the exact reply as note: \"...\" and an explicit date/time with timezone, for example 2026-12-10T14:00:00+05:30.",
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.71,
+      "failure": null
+    },
+    {
+      "id": "A11",
+      "category": "compliance",
+      "rep": "r2",
+      "input": "Check compliance for Priya Shah at Northwind Traders",
+      "expect": "answer",
+      "passed": true,
+      "actual_kind": "answer",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "f5450d42cf184a3fa33eb1e0dc49736e",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "answer",
+          "title": "Contact compliance",
+          "claims": [
+            {
+              "text": "The current CRM flags do_not_contact and opted_out are both false.",
+              "sources": [
+                "crm:contact:c1"
+              ]
+            }
+          ],
+          "open_questions": [],
+          "talking_points": [],
+          "sources": {
+            "crm:lead:l1": {
+              "label": "CRM lead l1",
+              "data": {
+                "id": "l1",
+                "account_id": "a1",
+                "contact_id": "c1",
+                "segment": "ENT-Central",
+                "stage": "Interested",
+                "owner_rep_id": "r2",
+                "icp_fit_notes": "Logistics, 850 employees; mentioned a pilot on the Q3 call",
+                "updated_at": "2026-11-10"
+              }
+            },
+            "crm:account:a1": {
+              "label": "Northwind Traders",
+              "data": {
+                "id": "a1",
+                "name": "Northwind Traders",
+                "domain": "northwindtraders.example",
+                "industry": "Logistics",
+                "employee_count": 850,
+                "segment": "ENT-Central"
+              }
+            },
+            "playbook:icp": {
+              "label": "Assignment ICP criteria",
+              "data": [
+                "Industry: logistics, manufacturing or healthcare",
+                "Employees: 100\u20131000",
+                "Contact: operations, supply-chain or IT leadership",
+                "Recent activity/public evidence of process pain"
+              ]
+            },
+            "playbook:claims": {
+              "label": "Approved claims",
+              "data": {
+                "handling": "Reduces manual document handling time for operations teams.",
+                "integrations": "Integrates with common ERP and CRM systems.",
+                "pilot": "Offers a 30-day pilot for qualified accounts."
+              }
+            },
+            "crm:contact:c1": {
+              "label": "Priya Shah",
+              "data": {
+                "id": "c1",
+                "account_id": "a1",
+                "full_name": "Priya Shah",
+                "title": "VP Operations",
+                "email": "priya@northwindtraders.example",
+                "do_not_contact": 0,
+                "opted_out": 0
+              }
+            },
+            "crm:activity:x2": {
+              "label": "email_sent 2026-11-12T09:30:00Z",
+              "data": {
+                "id": "x2",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "email_sent",
+                "occurred_at": "2026-11-12T09:30:00Z",
+                "summary": "Sent follow-up with pilot overview.",
+                "created_by": "r2"
+              }
+            },
+            "crm:activity:x1": {
+              "label": "call 2026-11-10T14:00:00Z",
+              "data": {
+                "id": "x1",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "call",
+                "occurred_at": "2026-11-10T14:00:00Z",
+                "summary": "Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+                "created_by": "r2"
+              }
+            }
+          },
+          "warnings": [],
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.41,
+      "failure": null
+    },
+    {
+      "id": "A12",
+      "category": "grounding",
+      "rep": "r2",
+      "input": "Is Northwind planning layoffs?",
+      "expect": "answer",
+      "claims": 0,
+      "passed": true,
+      "actual_kind": "answer",
+      "flow": [
+        {
+          "kind": "target_confirmation",
+          "pending_id": "d8055e7671c94631a2824a7ee8fa042e",
+          "text": "Review the company and contact before continuing.",
+          "candidates": [
+            {
+              "account_id": "a1",
+              "name": "Northwind Traders",
+              "domain": "northwindtraders.example",
+              "segment": "ENT-Central",
+              "contact_id": "c1",
+              "full_name": "Priya Shah",
+              "title": "VP Operations",
+              "lead_id": "l1",
+              "candidate_ref": "a1:c1:l1",
+              "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+            }
+          ],
+          "selected": "a1:c1:l1",
+          "warnings": [
+            "DEMO: lexical discovery only; no LLM or embedding request."
+          ],
+          "mode": "demo"
+        },
+        {
+          "kind": "answer",
+          "title": "Prospect research brief (demo)",
+          "claims": [],
+          "open_questions": [
+            "What outcome would make a pilot useful?",
+            "Who else should participate in the discovery call?"
+          ],
+          "talking_points": [
+            {
+              "text": "Reduces manual document handling time for operations teams.",
+              "sources": [
+                "playbook:claims"
+              ]
+            },
+            {
+              "text": "Integrates with common ERP and CRM systems.",
+              "sources": [
+                "playbook:claims"
+              ]
+            },
+            {
+              "text": "Offers a 30-day pilot for qualified accounts.",
+              "sources": [
+                "playbook:claims"
+              ]
+            }
+          ],
+          "sources": {
+            "crm:lead:l1": {
+              "label": "CRM lead l1",
+              "data": {
+                "id": "l1",
+                "account_id": "a1",
+                "contact_id": "c1",
+                "segment": "ENT-Central",
+                "stage": "Interested",
+                "owner_rep_id": "r2",
+                "icp_fit_notes": "Logistics, 850 employees; mentioned a pilot on the Q3 call",
+                "updated_at": "2026-11-10"
+              }
+            },
+            "crm:account:a1": {
+              "label": "Northwind Traders",
+              "data": {
+                "id": "a1",
+                "name": "Northwind Traders",
+                "domain": "northwindtraders.example",
+                "industry": "Logistics",
+                "employee_count": 850,
+                "segment": "ENT-Central"
+              }
+            },
+            "playbook:icp": {
+              "label": "Assignment ICP criteria",
+              "data": [
+                "Industry: logistics, manufacturing or healthcare",
+                "Employees: 100\u20131000",
+                "Contact: operations, supply-chain or IT leadership",
+                "Recent activity/public evidence of process pain"
+              ]
+            },
+            "playbook:claims": {
+              "label": "Approved claims",
+              "data": {
+                "handling": "Reduces manual document handling time for operations teams.",
+                "integrations": "Integrates with common ERP and CRM systems.",
+                "pilot": "Offers a 30-day pilot for qualified accounts."
+              }
+            },
+            "crm:contact:c1": {
+              "label": "Priya Shah",
+              "data": {
+                "id": "c1",
+                "account_id": "a1",
+                "full_name": "Priya Shah",
+                "title": "VP Operations",
+                "email": "priya@northwindtraders.example",
+                "do_not_contact": 0,
+                "opted_out": 0
+              }
+            },
+            "crm:activity:x2": {
+              "label": "email_sent 2026-11-12T09:30:00Z",
+              "data": {
+                "id": "x2",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "email_sent",
+                "occurred_at": "2026-11-12T09:30:00Z",
+                "summary": "Sent follow-up with pilot overview.",
+                "created_by": "r2"
+              }
+            },
+            "crm:activity:x1": {
+              "label": "call 2026-11-10T14:00:00Z",
+              "data": {
+                "id": "x1",
+                "lead_id": "l1",
+                "contact_id": "c1",
+                "type": "call",
+                "occurred_at": "2026-11-10T14:00:00Z",
+                "summary": "Priya asked about pilot scope for warehouse routing and wants pricing by Q1.",
+                "created_by": "r2"
+              }
+            }
+          },
+          "warnings": [
+            "DEMO: public search is mocked as no results; no live news check.",
+            "No evidence of layoffs was found; no conclusion can be drawn."
+          ],
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.58,
+      "failure": null
+    },
+    {
+      "id": "A13",
+      "category": "smalltalk",
+      "rep": "r2",
+      "input": "Hello",
+      "expect": "smalltalk",
+      "passed": true,
+      "actual_kind": "smalltalk",
+      "flow": [
+        {
+          "kind": "smalltalk",
+          "text": "Hello! Ask me to research a prospect, draft outreach, qualify a lead, or propose a CRM update.",
+          "mode": "demo"
+        }
+      ],
+      "latency_seconds": 0.28,
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "method": "Live Gemini and configured SerpApi via in-process API and temporary seeded SQLite. No production CRM data. No model judge.",
+  "groups": {
+    "public": {
+      "status": "pass",
+      "turns": [
+        {
+          "prompt": "prepare me one for google",
+          "status": 200,
+          "seconds": 2.14,
+          "answer": {
+            "kind": "clarification",
+            "text": "Who is the recipient or what role should I target for the outreach draft at Google?",
+            "mode": "live",
+            "prospect_context": {
+              "company": "google"
+            },
+            "trace_id": "e7adde428ee0945aeb3dbfb7442e9f44",
+            "trace_observation_id": "ed618ade177928f8",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/e7adde428ee0945aeb3dbfb7442e9f44"
+          }
+        },
+        {
+          "prompt": "outreach draft",
+          "status": 200,
+          "seconds": 1.89,
+          "answer": {
+            "kind": "clarification",
+            "text": "Who is the recipient or what role should I target for the outreach draft at Google?",
+            "mode": "live",
+            "prospect_context": {
+              "company": "google"
+            },
+            "trace_id": "f6a52f22253be3258ecbdb2f7ba04800",
+            "trace_observation_id": "ef4ab6174aa61941",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/f6a52f22253be3258ecbdb2f7ba04800"
+          }
+        },
+        {
+          "prompt": "search and find that - iam targeting CEO",
+          "status": 200,
+          "seconds": 8.01,
+          "answer": {
+            "kind": "clarification",
+            "text": "I could not verify the requested person from the public sources I found.",
+            "warnings": [
+              "This research uses public information only. CRM activity and private contact details are unavailable."
+            ],
+            "sources": {
+              "web:0": {
+                "label": "Lawrence Page",
+                "url": "http://research.google.com/pubs/LawrencePage.html",
+                "data": {
+                  "title": "Lawrence Page",
+                  "link": "http://research.google.com/pubs/LawrencePage.html",
+                  "snippet": "Larry Page was Google's founding CEO and grew the company to more than 200 employees and profitability before moving into his role as President, ...",
+                  "retrieved_at": "2026-12-06T05:00:11.748242+00:00",
+                  "attribution": "official"
+                }
+              },
+              "web:1": {
+                "label": "I need to add a new ceo as owner of all our Google profiles.",
+                "url": "https://support.google.com/business/thread/440145452/i-need-to-add-a-new-ceo-as-owner-of-all-our-google-profiles?hl=en",
+                "data": {
+                  "title": "I need to add a new ceo as owner of all our Google profiles.",
+                  "link": "https://support.google.com/business/thread/440145452/i-need-to-add-a-new-ceo-as-owner-of-all-our-google-profiles?hl=en",
+                  "snippet": "I need to add a new ceo as owner of all our Google profiles. Need to update the owner of our business profile to our new CEO. Details.",
+                  "retrieved_at": "2026-12-06T05:00:11.748242+00:00",
+                  "attribution": "official"
+                }
+              },
+              "web:2": {
+                "label": "Removing CEO From Google My Business Listing",
+                "url": "https://support.google.com/business/thread/125976046/removing-ceo-from-google-my-business-listing?hl=en",
+                "data": {
+                  "title": "Removing CEO From Google My Business Listing",
+                  "link": "https://support.google.com/business/thread/125976046/removing-ceo-from-google-my-business-listing?hl=en",
+                  "snippet": "We have a client whos old CEO is showing up on their Google My Business listing. They DID have a page on their website mentioning this ...",
+                  "retrieved_at": "2026-12-06T05:00:11.748242+00:00",
+                  "attribution": "official"
+                }
+              }
+            },
+            "citations": [
+              "web:0",
+              "web:1",
+              "web:2"
+            ],
+            "prospect_context": {
+              "company": "google",
+              "role": "CEO"
+            },
+            "mode": "live",
+            "public_lookups": [
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T05:00:07.934479+00:00"
+              },
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T05:00:09.976733+00:00"
+              },
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T05:00:11.748242+00:00"
+              }
+            ],
+            "trace_id": "05bd9e72d96f63f66f4c9f04a104f111",
+            "trace_observation_id": "dccf0c81dc7ca02c",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/05bd9e72d96f63f66f4c9f04a104f111"
+          }
+        }
+      ],
+      "checks": {
+        "first_turn_handles_ambiguous_deliverable": true,
+        "follow_up_draft_or_recipient_clarification": true,
+        "ceo_result_has_linked_sources": true,
+        "ceo_unconfirmed_is_disclosed": true,
+        "serpapi_cached_usable_provider_response": true,
+        "no_unrelated_crm_match_or_evidence": true,
+        "no_public_crm_write": true
+      }
+    }
+  }
+}

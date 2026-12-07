@@ -29,7 +29,7 @@ async def main():
     result=await verify_traces(rows,settings)
     result['method']='Real local Langfuse + real CRM HTTP calls. Deterministic isolated model fixture; this is trace verification, not AI quality evaluation.'
     names=[step['name'] for trace in result['traces'] for step in trace.get('steps',[])]
-    result['parallel_crm_children_present']=all(name in names for name in ['get_lead','get_contact','get_activities','evidence'])
+    result['parallel_crm_children_present']=all(name in names for name in ['Read permitted lead and account (get_lead)','Read permitted contact (get_contact)','Read recent account activities (get_activities)','Gather current CRM and public evidence'])
     (ROOT/'evals/reports/tracing-latest.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(json.dumps({'status':result['status'],'traces':len(result['traces']),'parallel_crm_children_present':result['parallel_crm_children_present']}))
     if result['status']!='pass' or not result['parallel_crm_children_present']:raise SystemExit(1)

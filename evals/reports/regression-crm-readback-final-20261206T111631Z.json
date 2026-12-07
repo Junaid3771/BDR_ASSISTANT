@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-06T11:16:31.228676+00:00",
+  "scope": "Final backend validation after exact task description fix and restoration tests",
+  "backend": {
+    "command": ".venv-run/Scripts/python.exe -m pytest -q",
+    "exit_code": 0,
+    "passed": 179,
+    "failed": 0,
+    "duration_seconds": 59.78,
+    "warning": "Existing Starlette/httpx test client deprecation"
+  },
+  "focused": {
+    "command": ".venv-run/Scripts/python.exe -m pytest -q tests/test_search_and_updates.py",
+    "exit_code": 0,
+    "passed": 19,
+    "failed": 0,
+    "duration_seconds": 3.65,
+    "checks": [
+      "Live and demo task proposals preserve bracketed text, punctuation and line breaks",
+      "Dates in literal descriptions cannot supply an operation deadline",
+      "Exact note content may itself contain task-description instructions",
+      "No task rows are written while preparing a proposal"
+    ]
+  },
+  "prior_same_frontend_and_offline_report": "regression-crm-readback-20261206T111023Z.json",
+  "limits": "This run uses isolated fixtures and does not cover the live verifier or primary CRM."
+}

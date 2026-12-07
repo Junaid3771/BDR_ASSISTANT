@@ -1,0 +1,74 @@
+{
+  "recorded_at": "2026-12-06T11:10:23.588101+00:00",
+  "scope": "Local Northwind CRM task readback, isolated regressions and browser fixtures",
+  "backend": {
+    "command": ".venv-run/Scripts/python.exe -m pytest -q",
+    "exit_code": 0,
+    "passed": 171,
+    "failed": 0,
+    "duration_seconds": 66.11,
+    "warning": "Existing Starlette/httpx test client deprecation",
+    "focused_checks": [
+      "Task remains absent before confirmation and confirmation replay does not duplicate it",
+      "Same and new conversations receive the current stage, note and task in CRM evidence",
+      "Task reads enforce segment access, bounds, missing-record handling and due-time ordering"
+    ]
+  },
+  "frontend_build": {
+    "command": "npm.cmd run build",
+    "cwd": "frontend",
+    "exit_code": 0,
+    "built_modules": 23,
+    "vite_duration_seconds": 3.65
+  },
+  "browser": {
+    "command": "node citation-review.mjs",
+    "cwd": "frontend",
+    "verified_at": "2026-12-06T11:08:57.626Z",
+    "fixture_only": true,
+    "browser": "Microsoft Edge",
+    "checks": {
+      "deduplicated_refs_and_tracking_variants": true,
+      "missing_and_unsafe_urls_hidden": true,
+      "business_labels_and_crm_activity_details": true,
+      "crm_task_description_status_due_without_internal_ids": true,
+      "mobile_crm_task_source_details": true,
+      "exact_playbook_and_public_excerpts": true,
+      "public_link_destination_and_no_crm_links": true,
+      "turn_trace_access_remains_separate": true,
+      "keyboard_open_focus_navigation_escape_and_restore": true,
+      "mobile_390_contained_scroll_and_touch": true,
+      "javascript_errors": 0,
+      "unexpected_backend_requests": 0
+    },
+    "screenshots": [
+      ".cache\\ui\\citations-desktop-inline.png",
+      ".cache\\ui\\citations-desktop-task.png",
+      ".cache\\ui\\citations-desktop-panel.png",
+      ".cache\\ui\\citations-mobile-panel.png",
+      ".cache\\ui\\citations-mobile-task.png"
+    ]
+  },
+  "offline": {
+    "command": "scripts/run_evals.py main via .venv-run/Scripts/python.exe with temporary report directory",
+    "exit_code": 0,
+    "scenarios": {
+      "passed": 13,
+      "total": 13
+    },
+    "refusals": {
+      "passed": 3,
+      "total": 3
+    },
+    "citation_references_found": {
+      "passed": 20,
+      "total": 20
+    },
+    "write_gates": {
+      "passed": 2,
+      "total": 2
+    },
+    "report": "offline-crm-readback-20261206T111000Z.json"
+  },
+  "limits": "This report covers mock-provider tests and fixture UI. It does not assess live provider behavior, semantic citation accuracy, or changes to the primary CRM."
+}

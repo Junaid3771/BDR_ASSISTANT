@@ -23,7 +23,7 @@ class Discovery:
                 return body.get('data')
             except (httpx.HTTPError,ValueError):raise Problem(503,'MILVUS_UNAVAILABLE','Milvus is unavailable or its collection schema differs.')
 
-    @observe()
+    @observe(name='Find accessible CRM identities (hybrid search)')
     async def search(self, candidates, queries, mode):
         if not candidates:return {'candidates':[],'warnings':[]}
         ranked={}

@@ -77,20 +77,18 @@ def main() -> None:
                     page = data.get("nextPageToken")
                 report("gemini_models", configured_model=model, model_listed="models/" + model in names, embedding_listed="models/" + embedding in names, billing_verified=False)
             if args.gemini_smoke:
-                if os.getenv("GEMINI_FREE_TIER_CONFIRMED", "false").lower() != "true":
-                    report("gemini_smoke", status="blocked", reason="Confirm project Free tier in AI Studio, then set GEMINI_FREE_TIER_CONFIRMED=true in .env")
-                else:
-                    data = request(client, "gemini_chat", "POST", os.getenv("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/").rstrip("/") + "/chat/completions", headers={"Authorization": "Bearer " + key}, json={"model": model, "messages": [{"role": "user", "content": "Reply with the single word READY."}], "max_tokens": 128})
-                    if data is not None:
-                        choices = data.get("choices", [])
-                        content = choices[0].get("message", {}).get("content") if choices else None
-                        report("gemini_chat", status="ok" if content else "empty_response", model=data.get("model"), nonempty_text=bool(content))
-                    dim = int(os.getenv("EMBEDDING_DIMENSION", "768"))
-                    data = request(client, "gemini_embedding", "POST", "https://generativelanguage.googleapis.com/v1beta/models/" + embedding + ":embedContent", headers=headers, json={"content": {"parts": [{"text": "Northwind Traders operations contact"}]}, "taskType": "RETRIEVAL_DOCUMENT", "outputDimensionality": dim})
-                    if data is not None:
-                        vector = data.get("embedding", {}).get("values", [])
-                        valid = len(vector) == dim and all(isinstance(x, (int, float)) and math.isfinite(x) for x in vector) and sum(x*x for x in vector) > 0
-                        report("gemini_embedding", status="ok" if valid else "invalid_vector", dimensions=len(vector))
+                from bdr_assistant.providers import Model
+                from bdr_assistant.settings import Settings
+                async def model_smoke():
+                    provider=Model(Settings())
+                    try:
+                        response=await provider.complete([{'role':'user','content':'Return JSON with status READY.'}])
+                        report('gemini_chat',status='ok',model=response.get('_provider_model'),nonempty_text=bool(response.get('content')))
+                        vector=await provider.embed('Northwind Traders operations contact')
+                        report('gemini_embedding',status='ok',dimensions=len(vector))
+                    except Exception as exc:
+                        report('gemini_smoke',status='failed',error_type=type(exc).__name__,code=getattr(exc,'code',None))
+                asyncio.run(model_smoke())
         else:
             report("gemini_models", status="missing_key")
     if args.langfuse_smoke:

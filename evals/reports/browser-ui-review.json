@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-12-06T07:38:03.228Z",
+  "fixture_only": true,
+  "checks": {
+    "login_and_welcome_copy": true,
+    "no_recommendation_starts_unselected": true,
+    "one_candidate_without_recommendation_starts_unselected": true,
+    "option_labels_show_company_and_contact_only": true,
+    "recommendation_preselects_candidate": true,
+    "candidate_details_follow_selection": true,
+    "select_request_matches_candidate": true,
+    "controls_lock_while_submitting": true,
+    "failed_selection_can_retry": true,
+    "successful_selection_locks_card": true,
+    "mobile_390_no_overflow": true,
+    "mobile_action_scrolls_into_reach": true,
+    "mobile_role_and_domain_full_width": true,
+    "javascript_errors": 0,
+    "unexpected_backend_requests": 0
+  },
+  "screenshots": [
+    ".cache\\ui\\business-ui-login-desktop.png",
+    ".cache\\ui\\business-ui-welcome-desktop.png",
+    ".cache\\ui\\business-ui-selection-desktop.png",
+    ".cache\\ui\\business-ui-login-mobile.png",
+    ".cache\\ui\\business-ui-welcome-mobile.png",
+    ".cache\\ui\\business-ui-selection-mobile.png"
+  ]
+}

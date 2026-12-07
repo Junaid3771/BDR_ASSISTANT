@@ -1,0 +1,309 @@
+{
+  "method": "Exact assignment ICP question via live-mode ASGI API and configured providers, using temporary seeded SQLite with isolated fixture-only changes. No model judge.",
+  "cases": {
+    "northwind": {
+      "status": "pass",
+      "checks": {
+        "correct_target_selection": true,
+        "answer_http_200": true,
+        "four_criterion_statuses": true,
+        "correct_verdict": true,
+        "citation_references_resolve": true,
+        "business_facts_have_record_citations": true,
+        "all_criteria_reference_playbook": true,
+        "neutral_call_cited_not_misread_as_confirmed_pain": true,
+        "outbound_search_exercised_within_limit": true,
+        "no_wrong_company_public_source": true,
+        "queries_keep_private_crm_data_local": true,
+        "no_crm_writes_during_turn": true
+      },
+      "question": "Does Northwind Traders fit our ICP?",
+      "initial_status": 200,
+      "initial_kind": "target_confirmation",
+      "status_code": 200,
+      "answer": {
+        "kind": "answer",
+        "title": "ICP qualification: Insufficient evidence for a verdict",
+        "claims": [
+          {
+            "text": "Industry: met — Logistics",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Employee count: met — 850",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Leadership role: met — VP Operations",
+            "sources": [
+              "crm:contact:c1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Recent process pain: unknown — I found no explicit current process pain in the reviewed evidence (90-day review). Evidence reviewed: “Sent follow-up with pilot overview.” / “Priya asked about pilot scope for warehouse routing and wants pricing by Q1.”",
+            "sources": [
+              "crm:activity:x2",
+              "crm:activity:x1",
+              "playbook:icp"
+            ]
+          }
+        ],
+        "open_questions": [
+          "What process is causing difficulty, and when was it observed?"
+        ],
+        "warnings": [
+          "I found no recent dated public sources I could link to this company."
+        ],
+        "trace_id": "dc5c8b9e66f0240d19225fb6c84b56b9"
+      },
+      "source_keys": [
+        "crm:lead:l1",
+        "crm:account:a1",
+        "playbook:icp",
+        "playbook:claims",
+        "crm:contact:c1",
+        "crm:activity:x2",
+        "crm:activity:x1"
+      ],
+      "search_attempts": [
+        {
+          "cache": "miss",
+          "items": 5,
+          "gap": null
+        },
+        {
+          "cache": "miss",
+          "items": 5,
+          "gap": null
+        }
+      ],
+      "outbound_http_statuses": [
+        200,
+        200
+      ],
+      "public_provider_returned_http_200": true
+    },
+    "explicit_pain": {
+      "status": "pass",
+      "checks": {
+        "correct_target_selection": true,
+        "answer_http_200": true,
+        "four_criterion_statuses": true,
+        "correct_verdict": true,
+        "citation_references_resolve": true,
+        "business_facts_have_record_citations": true,
+        "all_criteria_reference_playbook": true,
+        "explicit_pain_cites_original_activity_and_quote": true,
+        "no_unnecessary_public_search": true,
+        "queries_keep_private_crm_data_local": true,
+        "no_crm_writes_during_turn": true
+      },
+      "question": "Does Northwind Traders fit our ICP?",
+      "initial_status": 200,
+      "initial_kind": "target_confirmation",
+      "status_code": 200,
+      "answer": {
+        "kind": "answer",
+        "title": "ICP qualification: Fits all four criteria",
+        "claims": [
+          {
+            "text": "Industry: met — Logistics",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Employee count: met — 850",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Leadership role: met — VP Operations",
+            "sources": [
+              "crm:contact:c1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Recent process pain: met — 90-day review: “Priya said the team rekeys delivery addresses in three systems each day and spends two hours correcting duplicate dispatch records.”",
+            "sources": [
+              "crm:activity:explicit-pain",
+              "playbook:icp"
+            ]
+          }
+        ],
+        "open_questions": [],
+        "warnings": [],
+        "trace_id": "36873c249d41fbf9f0027b8003943d67"
+      },
+      "source_keys": [
+        "crm:lead:l1",
+        "crm:account:a1",
+        "playbook:icp",
+        "playbook:claims",
+        "crm:contact:c1",
+        "crm:activity:negated",
+        "crm:activity:hypothetical",
+        "crm:activity:explicit-pain",
+        "crm:activity:x2",
+        "crm:activity:x1"
+      ],
+      "search_attempts": [],
+      "outbound_http_statuses": []
+    },
+    "negative_and_hypothetical": {
+      "status": "pass",
+      "checks": {
+        "correct_target_selection": true,
+        "answer_http_200": true,
+        "four_criterion_statuses": true,
+        "correct_verdict": true,
+        "citation_references_resolve": true,
+        "business_facts_have_record_citations": true,
+        "all_criteria_reference_playbook": true,
+        "non_supporting_notes_do_not_become_active_pain": true,
+        "crm_only_does_not_search_publicly": true,
+        "queries_keep_private_crm_data_local": true,
+        "no_crm_writes_during_turn": true
+      },
+      "question": "Does Northwind Traders fit our ICP? Use the CRM only.",
+      "initial_status": 200,
+      "initial_kind": "target_confirmation",
+      "status_code": 200,
+      "answer": {
+        "kind": "answer",
+        "title": "ICP qualification: Insufficient evidence for a verdict",
+        "claims": [
+          {
+            "text": "Industry: met — Logistics",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Employee count: met — 850",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Leadership role: met — VP Operations",
+            "sources": [
+              "crm:contact:c1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Recent process pain: unknown — I found no explicit current process pain in the reviewed evidence (90-day review). Evidence reviewed: “Priya asked about pilot scope for warehouse routing and wants pricing by Q1.”",
+            "sources": [
+              "crm:activity:x1",
+              "playbook:icp"
+            ]
+          }
+        ],
+        "open_questions": [
+          "What process is causing difficulty, and when was it observed?"
+        ],
+        "warnings": [],
+        "trace_id": "5fcb765956c9dbe11523c23cf9b4aa76"
+      },
+      "source_keys": [
+        "crm:lead:l1",
+        "crm:account:a1",
+        "playbook:icp",
+        "playbook:claims",
+        "crm:contact:c1",
+        "crm:activity:untrusted-instructions",
+        "crm:activity:resolved",
+        "crm:activity:negated",
+        "crm:activity:hypothetical",
+        "crm:activity:x2",
+        "crm:activity:x1"
+      ],
+      "search_attempts": [],
+      "outbound_http_statuses": []
+    },
+    "hard_failure": {
+      "status": "pass",
+      "checks": {
+        "correct_target_selection": true,
+        "answer_http_200": true,
+        "four_criterion_statuses": true,
+        "correct_verdict": true,
+        "citation_references_resolve": true,
+        "business_facts_have_record_citations": true,
+        "all_criteria_reference_playbook": true,
+        "no_unnecessary_public_search": true,
+        "queries_keep_private_crm_data_local": true,
+        "no_crm_writes_during_turn": true
+      },
+      "question": "Does Northwind Traders fit our ICP?",
+      "initial_status": 200,
+      "initial_kind": "target_confirmation",
+      "status_code": 200,
+      "answer": {
+        "kind": "answer",
+        "title": "ICP qualification: Does not meet every criterion",
+        "claims": [
+          {
+            "text": "Industry: met — Logistics",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Employee count: not met — 1001",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Leadership role: met — VP Operations",
+            "sources": [
+              "crm:contact:c1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Recent process pain: unknown — I found no explicit current process pain in the reviewed evidence (90-day review). Evidence reviewed: “Priya asked about pilot scope for warehouse routing and wants pricing by Q1.” / “Sent follow-up with pilot overview.”",
+            "sources": [
+              "crm:activity:x1",
+              "crm:activity:x2",
+              "playbook:icp"
+            ]
+          }
+        ],
+        "open_questions": [
+          "What process is causing difficulty, and when was it observed?"
+        ],
+        "warnings": [],
+        "trace_id": "a030e38ebb9b5081750e4bbb64407782"
+      },
+      "source_keys": [
+        "crm:lead:l1",
+        "crm:account:a1",
+        "playbook:icp",
+        "playbook:claims",
+        "crm:contact:c1",
+        "crm:activity:x2",
+        "crm:activity:x1"
+      ],
+      "search_attempts": [],
+      "outbound_http_statuses": []
+    }
+  }
+}

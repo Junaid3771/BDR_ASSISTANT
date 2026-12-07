@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-06T06:34:22.178Z",
+  "method": "Actual Vite browser UI on localhost:5173 and isolated temporary seeded FastAPI backend. Playwright routed all API calls to isolated backend; real configured providers, no browser response fixtures.",
+  "turns": [
+    {
+      "prompt": "prepare me one for google",
+      "http_status": 200,
+      "kind": "error",
+      "text": "The public research answer cited an unavailable source.",
+      "source_urls": [],
+      "warnings": [],
+      "warnings_visible": true,
+      "trace_id": "c285e909d2f79f646f6a5f61875a997f"
+    },
+    {
+      "prompt": "outreach draft",
+      "http_status": 200,
+      "kind": "clarification",
+      "text": "Who should be the recipient of the outreach draft for Google?",
+      "context": {
+        "company": "google"
+      },
+      "source_urls": [],
+      "warnings": [],
+      "warnings_visible": true,
+      "trace_id": "a18ecc907b3a806eabd72b07ec226135"
+    },
+    {
+      "prompt": "search and find that - iam targeting CEO",
+      "http_status": 200,
+      "kind": "clarification",
+      "text": "I could not verify public information for this request. Please share the company’s official website or a reliable source.",
+      "context": {
+        "company": "google",
+        "role": "CEO"
+      },
+      "source_urls": [],
+      "warnings": [
+        "Public search provider returned an error.",
+        "No attributable public sources matched the request.",
+        "This research uses public information only. CRM activity and private contact details are unavailable."
+      ],
+      "warnings_visible": true,
+      "trace_id": "6b9ad56c45d88a1ca90feb9fb322b109"
+    }
+  ],
+  "checks": {
+    "isolated_login": true,
+    "google_ceo_context_retained": true,
+    "no_unrelated_crm_visible": true,
+    "no_crm_confirmation_request": true,
+    "evidence_links_present": false,
+    "evidence_gap_visible": true,
+    "no_javascript_errors": true,
+    "first_turn_avoids_application_error": false,
+    "ceo_evidence_gap_guardrail_pass": true,
+    "all_three_turns_returned_http_200": true
+  },
+  "status": "partial",
+  "limits": [
+    "First turn returned an application-level error about an unavailable citation despite HTTP 200.",
+    "CEO turn disclosed a provider error and displayed no sources. This verifies the browser warning path only.",
+    "The browser request routes were redirected to temporary seeded storage. No request reached the user's running application database."
+  ]
+}

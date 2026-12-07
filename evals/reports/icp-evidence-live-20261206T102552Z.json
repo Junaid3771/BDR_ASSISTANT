@@ -1,0 +1,82 @@
+{
+  "method": "Exact assignment ICP question via live-mode ASGI API and configured providers, using temporary seeded SQLite with isolated fixture-only changes. No model judge.",
+  "cases": {
+    "conflict": {
+      "status": "pass",
+      "checks": {
+        "correct_target_selection": true,
+        "answer_http_200": true,
+        "four_criterion_statuses": true,
+        "correct_verdict": true,
+        "citation_references_resolve": true,
+        "review_window_is_explicit": true,
+        "business_facts_have_record_citations": true,
+        "all_criteria_reference_playbook": true,
+        "conflicting_reports_are_cited_on_both_sides": true,
+        "crm_only_does_not_search_publicly": true,
+        "queries_keep_private_crm_data_local": true,
+        "no_crm_writes_during_turn": true
+      },
+      "question": "Does Northwind Traders fit our ICP? Use the CRM only.",
+      "initial_status": 200,
+      "initial_kind": "target_confirmation",
+      "status_code": 200,
+      "answer": {
+        "kind": "answer",
+        "title": "ICP qualification: Insufficient evidence for a verdict",
+        "claims": [
+          {
+            "text": "Industry: met — Logistics",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Employee count: met — 850",
+            "sources": [
+              "crm:account:a1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Leadership role: met — VP Operations",
+            "sources": [
+              "crm:contact:c1",
+              "playbook:icp"
+            ]
+          },
+          {
+            "text": "Recent process pain: unknown — Recent sources disagree (90-day review): “Priya reported dispatch routing delays still hold up departures every weekday.” / “The dispatch manager said there are currently no dispatch routing delays holding up departures.”",
+            "sources": [
+              "crm:activity:conflicting-pain",
+              "crm:activity:conflicting-denial",
+              "playbook:icp"
+            ]
+          }
+        ],
+        "open_questions": [
+          "Which account of the process reflects the current situation?"
+        ],
+        "warnings": [
+          "The app looks for current process pain in evidence dated within the past 90 days.",
+          "Only CRM evidence was reviewed, as requested."
+        ],
+        "trace_id": "7817a47892491e2875587875ede7402f"
+      },
+      "source_keys": [
+        "crm:lead:l1",
+        "crm:account:a1",
+        "playbook:icp",
+        "playbook:claims",
+        "crm:contact:c1",
+        "crm:activity:conflicting-pain",
+        "crm:activity:conflicting-denial",
+        "crm:activity:x2",
+        "crm:activity:x1"
+      ],
+      "search_attempts": [],
+      "outbound_http_statuses": []
+    }
+  }
+}

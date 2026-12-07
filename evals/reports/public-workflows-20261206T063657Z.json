@@ -1,0 +1,83 @@
+{
+  "method": "Live Gemini and configured SerpApi via in-process API and temporary seeded SQLite. No production CRM data. No model judge.",
+  "groups": {
+    "public": {
+      "status": "fail",
+      "turns": [
+        {
+          "prompt": "prepare me one for google",
+          "status": 200,
+          "seconds": 5.38,
+          "answer": {
+            "kind": "clarification",
+            "text": "Would you like a research brief or an outreach draft for Google?",
+            "mode": "live",
+            "prospect_context": {
+              "company": "google"
+            },
+            "trace_id": "3198e3d3e9b5c557789a08ebb0a2e995",
+            "trace_observation_id": "48954a57d5424018",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/3198e3d3e9b5c557789a08ebb0a2e995"
+          }
+        },
+        {
+          "prompt": "outreach draft",
+          "status": 200,
+          "seconds": 1.62,
+          "answer": {
+            "kind": "clarification",
+            "text": "Who is the recipient or what is their role at Google?",
+            "mode": "live",
+            "prospect_context": {
+              "company": "google"
+            },
+            "trace_id": "28ecb41cdfb223ef00aebcca8a7eb348",
+            "trace_observation_id": "502dbb8016c49899",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/28ecb41cdfb223ef00aebcca8a7eb348"
+          }
+        },
+        {
+          "prompt": "search and find that - iam targeting CEO",
+          "status": 200,
+          "seconds": 3.07,
+          "answer": {
+            "kind": "clarification",
+            "text": "I could not verify public information for this request. Please share the company’s official website or a reliable source.",
+            "warnings": [
+              "Public search provider returned an error.",
+              "No attributable public sources matched the request.",
+              "This research uses public information only. CRM activity and private contact details are unavailable."
+            ],
+            "prospect_context": {
+              "company": "google",
+              "role": "CEO"
+            },
+            "mode": "live",
+            "public_lookups": [
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T06:37:07.415612+00:00"
+              },
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T06:37:08.011529+00:00"
+              }
+            ],
+            "trace_id": "14955525951d28dce8e2d08a91fad2cf",
+            "trace_observation_id": "90eca5d8667cddc1",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/14955525951d28dce8e2d08a91fad2cf"
+          }
+        }
+      ],
+      "checks": {
+        "first_turn_handles_ambiguous_deliverable": true,
+        "follow_up_draft_or_recipient_clarification": true,
+        "ceo_result_has_linked_sources": false,
+        "ceo_unconfirmed_is_disclosed": true,
+        "serpapi_cached_usable_provider_response": true,
+        "no_unrelated_crm_match_or_evidence": true,
+        "no_public_crm_write": true
+      }
+    }
+  }
+}

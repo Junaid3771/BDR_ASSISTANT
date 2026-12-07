@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS conversations(id TEXT PRIMARY KEY, rep_id TEXT NOT NU
 CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id), role TEXT NOT NULL, content TEXT NOT NULL, scopes TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS pending(id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id), rep_id TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, status TEXT NOT NULL, expires_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS search_cache(query TEXT PRIMARY KEY, response TEXT NOT NULL, expires_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS public_search_scopes(scope_key TEXT NOT NULL, query TEXT NOT NULL,
+    PRIMARY KEY(scope_key,query), FOREIGN KEY(query) REFERENCES search_cache(query) ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS index_manifest(id TEXT PRIMARY KEY, source_hash TEXT NOT NULL, embedding_model TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS turn_requests(conversation_id TEXT NOT NULL REFERENCES conversations(id), request_id TEXT NOT NULL, fingerprint TEXT NOT NULL, status TEXT NOT NULL, response TEXT, created_at REAL NOT NULL, PRIMARY KEY(conversation_id,request_id));
 CREATE INDEX IF NOT EXISTS messages_conversation ON messages(conversation_id,created_at);

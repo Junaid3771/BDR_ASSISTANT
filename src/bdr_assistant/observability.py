@@ -7,9 +7,12 @@ objects, passwords, API keys or authentication headers to observed functions.
 from collections.abc import Awaitable, Callable
 from typing import Any
 import asyncio
+import time
 from opentelemetry import context as otel_context
 
 from langfuse import get_client, observe, propagate_attributes
+
+_trace_url_retry_after=0.0
 
 
 async def trace_chat_turn(
@@ -32,14 +35,16 @@ async def trace_chat_turn(
         otel_context.detach(token)
 
 
-@observe(name='chat-turn',capture_input=False)
+@observe(name='Chat turn',capture_input=False)
 async def _observed_turn(*,conversation_id,rep_id,message,workflow):
+    global _trace_url_retry_after
     from .crm_service import Problem
     from .diagnostics import event
     client=get_client()
     client.update_current_span(input={'message':message})
+    rep_label={'r1':'Dana','r2':'Miguel','r3':'Lena'}.get(rep_id,rep_id)
     with propagate_attributes(user_id=rep_id, session_id=conversation_id,
-                              trace_name=rep_id+' · '+message[:80]):
+                              trace_name='Chat | '+rep_label+' | '+message[:80]):
         try:
             result=await asyncio.wait_for(workflow(message),timeout=150)
         except asyncio.TimeoutError:
@@ -52,7 +57,14 @@ async def _observed_turn(*,conversation_id,rep_id,message,workflow):
         if result.get('kind')=='error':client.update_current_span(level='ERROR',status_message=result.get('code'))
         trace_id = client.get_current_trace_id()
         if isinstance(result, dict) and trace_id:
-            result = {**result, 'trace_id': trace_id, 'trace_observation_id':client.get_current_observation_id(), 'trace_url': client.get_trace_url()}
+            result = {**result, 'trace_id': trace_id, 'trace_observation_id':client.get_current_observation_id()}
+            # Resolving a URL may fetch project metadata. A tracing outage must
+            # never discard the successful business result or repeat a write.
+            if time.monotonic()>=_trace_url_retry_after:
+                try:result['trace_url']=client.get_trace_url()
+                except Exception as exc:
+                    _trace_url_retry_after=time.monotonic()+60
+                    event('trace_link_unavailable',error_type=type(exc).__name__,trace_id=trace_id)
         return result
 
 

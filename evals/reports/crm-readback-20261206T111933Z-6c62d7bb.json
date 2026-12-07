@@ -1,0 +1,78 @@
+{
+  "run": "20261206T111933Z-6c62d7bb",
+  "checks": {
+    "initial_crm_brief": true,
+    "initial_icp_pain_unknown": true,
+    "outreach_draft": true,
+    "stage_gated": true,
+    "stage_committed": true
+  },
+  "calls": [
+    {
+      "step": "New demo conversation",
+      "status": 200,
+      "kind": null,
+      "code": null,
+      "trace_id": null
+    },
+    {
+      "step": "Northwind CRM brief",
+      "status": 200,
+      "kind": "target_confirmation",
+      "code": null,
+      "trace_id": "20adb2e714936fde90d5e634f0fabfec"
+    },
+    {
+      "step": "Northwind CRM brief target selection",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "b33402bac55892462fd3ae405371cd89"
+    },
+    {
+      "step": "initial_icp_pain_unknown",
+      "status": 200,
+      "kind": "answer",
+      "code": null,
+      "trace_id": "7e514bbfc90a64cfb6d06868bdbf57c0"
+    },
+    {
+      "step": "Northwind outreach draft",
+      "status": 200,
+      "kind": "draft",
+      "code": null,
+      "trace_id": "2d19db7272fef9994dd14d13f2899252"
+    },
+    {
+      "step": "Propose stage",
+      "status": 200,
+      "kind": "write_confirmation",
+      "code": null,
+      "trace_id": "3d0c7573138a97cdde982fb6b2397603"
+    },
+    {
+      "step": "Confirm stage",
+      "status": 200,
+      "kind": "write_result",
+      "code": null,
+      "trace_id": "fa14d2fa62a07d5ed9cfcf4ab2fcd85b"
+    },
+    {
+      "step": "Propose note",
+      "status": 200,
+      "kind": "error",
+      "code": "MISSING_REPLY",
+      "trace_id": "dfc66e6f81bfc05376e4611d25eb3b37"
+    }
+  ],
+  "status": "failed",
+  "failure": "note proposal was not returned.",
+  "restoration": {
+    "stage_restored": true,
+    "notes_removed": 0,
+    "tasks_removed": 0,
+    "proposals_cancelled": 0,
+    "baseline_matches": true,
+    "original_related_rows_match": true
+  }
+}

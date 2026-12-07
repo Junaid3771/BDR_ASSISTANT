@@ -1,0 +1,104 @@
+{
+  "method": "Live Gemini and configured SerpApi via in-process API and temporary seeded SQLite. No production CRM data. No model judge.",
+  "groups": {
+    "public": {
+      "status": "pass",
+      "turns": [
+        {
+          "prompt": "prepare me one for google",
+          "status": 200,
+          "seconds": 2.75,
+          "answer": {
+            "kind": "clarification",
+            "text": "Would you like a research brief or an outreach draft for Google?",
+            "mode": "live",
+            "prospect_context": {
+              "company": "google"
+            },
+            "trace_id": "fbaa4d8b0b20ae67b8a8503cf4c3bbe0",
+            "trace_observation_id": "117df781792848ee",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/fbaa4d8b0b20ae67b8a8503cf4c3bbe0"
+          }
+        },
+        {
+          "prompt": "outreach draft",
+          "status": 200,
+          "seconds": 1.19,
+          "answer": {
+            "kind": "clarification",
+            "text": "Who is the recipient or what is their role at Google?",
+            "mode": "live",
+            "prospect_context": {
+              "company": "google"
+            },
+            "trace_id": "57d5a0551a067ce1c710191bd327a10d",
+            "trace_observation_id": "90a8d933f74eda8e",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/57d5a0551a067ce1c710191bd327a10d"
+          }
+        },
+        {
+          "prompt": "search and find that - iam targeting CEO",
+          "status": 200,
+          "seconds": 2.23,
+          "answer": {
+            "kind": "answer",
+            "title": "Public research on google",
+            "claims": [
+              {
+                "text": "Sundar Pichai is identified in the public sources as CEO.",
+                "sources": [
+                  "web:0"
+                ]
+              }
+            ],
+            "talking_points": [],
+            "open_questions": [],
+            "sources": {
+              "web:0": {
+                "label": "Sundar Pichai",
+                "url": "https://blog.google/authors/sundar-pichai/",
+                "data": {
+                  "title": "Sundar Pichai",
+                  "link": "https://blog.google/authors/sundar-pichai/",
+                  "snippet": "Sundar is the CEO of Google and Alphabet and serves on Alphabet's Board of Directors. Under his leadership, Google has been focused on developing products ...",
+                  "retrieved_at": "2026-12-06T06:41:26.207594+00:00",
+                  "attribution": "official"
+                }
+              }
+            },
+            "warnings": [
+              "This research uses public information only. CRM activity and private contact details are unavailable."
+            ],
+            "prospect_context": {
+              "company": "google",
+              "role": "CEO"
+            },
+            "mode": "live",
+            "public_lookups": [
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T06:41:26.207594+00:00"
+              },
+              {
+                "cache": "miss",
+                "retrieved_at": "2026-12-06T06:41:26.360679+00:00"
+              }
+            ],
+            "trace_id": "76cbcde81f81005bbc7210005fb7716a",
+            "trace_observation_id": "af756d6c5ba689fb",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/76cbcde81f81005bbc7210005fb7716a"
+          }
+        }
+      ],
+      "checks": {
+        "first_turn_handles_ambiguous_deliverable": true,
+        "follow_up_draft_or_recipient_clarification": true,
+        "ceo_result_has_linked_sources": true,
+        "ceo_is_sundar_pichai": true,
+        "serpapi_cached_usable_provider_response": true,
+        "no_unrelated_crm_match_or_evidence": true,
+        "no_public_crm_write": true
+      }
+    }
+  }
+}

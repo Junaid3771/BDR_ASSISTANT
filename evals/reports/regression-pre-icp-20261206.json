@@ -1,0 +1,11 @@
+{
+    "recorded_at":  "2026-12-06T07:40:47.6069267Z",
+    "command":  ".venv-run/Scripts/python.exe -m pytest -q",
+    "passed":  135,
+    "failed":  0,
+    "duration_seconds":  37.03,
+    "note":  "One upstream Starlette/httpx deprecation warning. External model and search behavior are mocked in regression coverage.",
+    "focused_live_report":  "northwind-search-exact-20261206T073808Z.json",
+    "offline_report":  "latest.json",
+    "live_crm_browser_report": "browser-northwind-citations-20261206T074230Z.json"
+}

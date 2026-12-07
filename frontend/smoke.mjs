@@ -14,14 +14,14 @@ try{
  for(const [user,key] of [['dana','BDR_PASSWORD_R1'],['miguel','BDR_PASSWORD_R2'],['lena','BDR_PASSWORD_R3']]){
   await page.getByLabel('Username',{exact:true}).fill(user);
   await page.getByLabel('Password',{exact:true}).fill(env[key]);
-  await page.getByRole('button',{name:'Open workspace'}).click();
+  await page.getByRole('button',{name:'Sign in',exact:true}).click();
   await page.getByRole('button',{name:'Sign out'}).waitFor();logins.push(user);
   await page.getByRole('button',{name:'Sign out'}).click();
  }
  await page.screenshot({path:path.join(dir,'login-final.png'),fullPage:true});
  await page.getByLabel('Username',{exact:true}).fill('miguel');
  await page.getByLabel('Password',{exact:true}).fill(env.BDR_PASSWORD_R2);
- await page.getByRole('button',{name:'Open workspace'}).click();
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('button',{name:'Sign out'}).waitFor();
  const copy=await page.locator('body').innerText();
  for(const forbidden of ['Demo mode','Demo ?','Live Gemini needs','Web search key missing','Assignment_BDA'])if(copy.includes(forbidden))throw new Error('Obsolete UI copy');
@@ -35,9 +35,9 @@ try{
   await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({kind:'conversation',text:'UI rendering fixture: I can help with research and outreach.'})});
  });
  await page.getByLabel('Message',{exact:true}).fill('Who are you?');
- await page.getByRole('button',{name:'Send message'}).click();
+ await page.getByRole('button',{name:'Send',exact:true}).click();
  await page.getByText('UI rendering fixture: I can help with research and outreach.').waitFor();
- if(await page.getByRole('button',{name:'Confirm target'}).count())throw new Error('Unexpected target card');
+ if(await page.getByRole('combobox',{name:'Available companies and contacts'}).count())throw new Error('Unexpected company and contact picker');
  await page.setViewportSize({width:390,height:844});
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw new Error('Mobile horizontal overflow');
  if(errors.length)throw new Error('Browser JavaScript errors: '+errors.length);

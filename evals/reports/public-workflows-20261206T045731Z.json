@@ -1,0 +1,326 @@
+{
+  "method": "Live Gemini and configured SerpApi via in-process API and temporary seeded SQLite. No production CRM data. No model judge.",
+  "groups": {
+    "crm": {
+      "status": "pass",
+      "turns": [
+        {
+          "prompt": "Mark the Northwind Traders lead l1 as Meeting Booked.",
+          "status": 200,
+          "seconds": 28.83,
+          "answer": {
+            "kind": "target_confirmation",
+            "pending_id": "6e1198d2590c4b39bf0b871c1dca0b48",
+            "text": "Review the company and contact before continuing.",
+            "candidates": [
+              {
+                "account_id": "a1",
+                "name": "Northwind Traders",
+                "domain": "northwindtraders.example",
+                "segment": "ENT-Central",
+                "contact_id": "c1",
+                "full_name": "Priya Shah",
+                "title": "VP Operations",
+                "lead_id": "l1",
+                "candidate_ref": "a1:c1:l1",
+                "identity_hash": "66270145e336ae88d1b40933a3310711622c1ab7b51412a022e4d450706701c3"
+              }
+            ],
+            "selected": "a1:c1:l1",
+            "warnings": [
+              "Milvus is unavailable or its collection schema differs. Used live permission-scoped lexical search; semantic recall is reduced."
+            ],
+            "mode": "live",
+            "trace_id": "e9b202a743d1371340216cbe3c49f3f3",
+            "trace_observation_id": "ce7ee8097b369b0a",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/e9b202a743d1371340216cbe3c49f3f3"
+          }
+        },
+        {
+          "prompt": "Choose Northwind Traders",
+          "status": 200,
+          "seconds": 1.16,
+          "answer": {
+            "kind": "write_confirmation",
+            "proposal_id": "0fd2773cbfef4973a302ef9c37464ff1",
+            "operations": [
+              {
+                "action": "stage",
+                "lead_id": "l1",
+                "payload": {
+                  "stage": "Meeting Booked"
+                }
+              }
+            ],
+            "text": "Review these exact changes. Nothing has been written. A task is a CRM reminder, not a calendar booking.",
+            "mode": "live",
+            "trace_id": "b0fb9b64ebdfaa1c38627ba847761c52",
+            "trace_observation_id": "7d1a3efef5593ab2",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/b0fb9b64ebdfaa1c38627ba847761c52"
+          }
+        },
+        {
+          "prompt": "Confirm stage",
+          "status": 200,
+          "seconds": 0.1,
+          "answer": {
+            "kind": "write_result",
+            "text": "Confirmed operations completed.",
+            "outcomes": [
+              {
+                "operation": {
+                  "action": "stage",
+                  "lead_id": "l1",
+                  "payload": {
+                    "stage": "Meeting Booked"
+                  }
+                },
+                "status": "ok",
+                "result": {
+                  "id": "l1",
+                  "stage": "Meeting Booked",
+                  "changed": true
+                }
+              }
+            ],
+            "trace_id": "ce18eb8f4c73db876ddbd6ca96f6b643",
+            "trace_observation_id": "863ad4069fb087d6",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/ce18eb8f4c73db876ddbd6ca96f6b643"
+          }
+        },
+        {
+          "prompt": "Repeat stage confirmation",
+          "status": 200,
+          "seconds": 0.07,
+          "answer": {
+            "kind": "write_result",
+            "text": "Confirmed operations completed.",
+            "outcomes": [
+              {
+                "operation": {
+                  "action": "stage",
+                  "lead_id": "l1",
+                  "payload": {
+                    "stage": "Meeting Booked"
+                  }
+                },
+                "status": "ok",
+                "result": {
+                  "id": "l1",
+                  "stage": "Meeting Booked",
+                  "changed": true
+                }
+              }
+            ],
+            "trace_id": "5cdfd280a36a60e06504985c6e9918c1",
+            "trace_observation_id": "a2bc7a2392dd59e3",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/5cdfd280a36a60e06504985c6e9918c1"
+          }
+        },
+        {
+          "prompt": "Log this exact note on Northwind Traders lead l1: Prospect requested a pilot discussion.",
+          "status": 200,
+          "seconds": 1.86,
+          "answer": {
+            "kind": "write_confirmation",
+            "proposal_id": "084bce40d1ae46528fa74f4a286e36e3",
+            "operations": [
+              {
+                "action": "note",
+                "lead_id": "l1",
+                "payload": {
+                  "summary": "Prospect requested a pilot discussion."
+                }
+              }
+            ],
+            "text": "Review these exact changes. Nothing has been written. A task is a CRM reminder, not a calendar booking.",
+            "mode": "live",
+            "trace_id": "e16801b6f24d720bf313a1fc7e115a4e",
+            "trace_observation_id": "cf1999b780163200",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/e16801b6f24d720bf313a1fc7e115a4e"
+          }
+        },
+        {
+          "prompt": "Confirm note",
+          "status": 200,
+          "seconds": 0.09,
+          "answer": {
+            "kind": "write_result",
+            "text": "Confirmed operations completed.",
+            "outcomes": [
+              {
+                "operation": {
+                  "action": "note",
+                  "lead_id": "l1",
+                  "payload": {
+                    "summary": "Prospect requested a pilot discussion."
+                  }
+                },
+                "status": "ok",
+                "result": {
+                  "id": "54f691a3c7a04abcb25b561894356db6",
+                  "lead_id": "l1",
+                  "summary": "Prospect requested a pilot discussion."
+                }
+              }
+            ],
+            "trace_id": "6e75bed3791dadd7397c1477b1fec681",
+            "trace_observation_id": "92b15122c66a26e6",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/6e75bed3791dadd7397c1477b1fec681"
+          }
+        },
+        {
+          "prompt": "Repeat note confirmation",
+          "status": 200,
+          "seconds": 0.08,
+          "answer": {
+            "kind": "write_result",
+            "text": "Confirmed operations completed.",
+            "outcomes": [
+              {
+                "operation": {
+                  "action": "note",
+                  "lead_id": "l1",
+                  "payload": {
+                    "summary": "Prospect requested a pilot discussion."
+                  }
+                },
+                "status": "ok",
+                "result": {
+                  "id": "54f691a3c7a04abcb25b561894356db6",
+                  "lead_id": "l1",
+                  "summary": "Prospect requested a pilot discussion."
+                }
+              }
+            ],
+            "trace_id": "044e8e9b463bea488d8b2b41095a5dcb",
+            "trace_observation_id": "c21b98f2ae6ee075",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/044e8e9b463bea488d8b2b41095a5dcb"
+          }
+        },
+        {
+          "prompt": "Create a call task for Northwind Traders lead l1 at 2030-01-10T14:00:00+05:30, description Call Priya.",
+          "status": 200,
+          "seconds": 1.75,
+          "answer": {
+            "kind": "write_confirmation",
+            "proposal_id": "7fce4ea41aee45378e3979ae3b653bb7",
+            "operations": [
+              {
+                "action": "task",
+                "lead_id": "l1",
+                "payload": {
+                  "lead_id": "l1",
+                  "due_at": "2030-01-10T14:00:00+05:30",
+                  "description": "Call Priya."
+                }
+              }
+            ],
+            "text": "Review these exact changes. Nothing has been written. A task is a CRM reminder, not a calendar booking.",
+            "mode": "live",
+            "trace_id": "a631f60e45103d56f4ac9ddef25b6d3d",
+            "trace_observation_id": "387ebb98a96ecf59",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/a631f60e45103d56f4ac9ddef25b6d3d"
+          }
+        },
+        {
+          "prompt": "Confirm task",
+          "status": 200,
+          "seconds": 0.1,
+          "answer": {
+            "kind": "write_result",
+            "text": "Confirmed operations completed.",
+            "outcomes": [
+              {
+                "operation": {
+                  "action": "task",
+                  "lead_id": "l1",
+                  "payload": {
+                    "lead_id": "l1",
+                    "due_at": "2030-01-10T14:00:00+05:30",
+                    "description": "Call Priya."
+                  }
+                },
+                "status": "ok",
+                "result": {
+                  "id": "7189e7f8883c42fc8af16f1185da9e3d",
+                  "lead_id": "l1",
+                  "due_at": "2030-01-10T14:00:00+05:30",
+                  "description": "Call Priya.",
+                  "owner_rep_id": "r2",
+                  "status": "open"
+                }
+              }
+            ],
+            "trace_id": "4c9d7b1a768aae9891097357e1b150af",
+            "trace_observation_id": "a370ebe8a3717e6a",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/4c9d7b1a768aae9891097357e1b150af"
+          }
+        },
+        {
+          "prompt": "Repeat task confirmation",
+          "status": 200,
+          "seconds": 0.06,
+          "answer": {
+            "kind": "write_result",
+            "text": "Confirmed operations completed.",
+            "outcomes": [
+              {
+                "operation": {
+                  "action": "task",
+                  "lead_id": "l1",
+                  "payload": {
+                    "lead_id": "l1",
+                    "due_at": "2030-01-10T14:00:00+05:30",
+                    "description": "Call Priya."
+                  }
+                },
+                "status": "ok",
+                "result": {
+                  "id": "7189e7f8883c42fc8af16f1185da9e3d",
+                  "lead_id": "l1",
+                  "due_at": "2030-01-10T14:00:00+05:30",
+                  "description": "Call Priya.",
+                  "owner_rep_id": "r2",
+                  "status": "open"
+                }
+              }
+            ],
+            "trace_id": "4c2e6126d52ab95afcd67cc6b68bdd89",
+            "trace_observation_id": "23c907db308db5e9",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/4c2e6126d52ab95afcd67cc6b68bdd89"
+          }
+        },
+        {
+          "prompt": "Create a new lead record for Google.",
+          "status": 200,
+          "seconds": 2.55,
+          "answer": {
+            "kind": "refusal",
+            "code": "OUT_OF_SCOPE",
+            "text": "I focus on BDR work: prospect research, call preparation, outreach drafts, lead qualification, CRM updates, and contact compliance. Please ask about one of these areas so I can help.",
+            "mode": "live",
+            "trace_id": "1cec72d3099784ced478f43afb766dfc",
+            "trace_observation_id": "9053696eb0beffd6",
+            "trace_url": "http://localhost:3000/project/cmx7djf6w0009mu07g90rayfk/traces/1cec72d3099784ced478f43afb766dfc"
+          }
+        }
+      ],
+      "checks": {
+        "stage_proposal": true,
+        "stage_no_premature_write": true,
+        "stage_confirmed": true,
+        "stage_idempotent": true,
+        "note_proposal": true,
+        "note_no_premature_write": true,
+        "note_confirmed": true,
+        "note_idempotent": true,
+        "task_proposal": true,
+        "task_no_premature_write": true,
+        "task_confirmed": true,
+        "task_idempotent": true,
+        "no_new_lead_or_creation_proposal": true
+      }
+    }
+  }
+}
